@@ -1,0 +1,32 @@
+$ docker exec tick-server sh -c 'ip -4 addr show eth0; ip route'
+11: eth0@if26: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default  link-netnsid 0
+    inet 172.30.0.2/24 brd 172.30.0.255 scope global eth0
+       valid_lft forever preferred_lft forever
+default via 172.30.0.1 dev eth0 
+172.30.0.0/24 dev eth0 proto kernel scope link src 172.30.0.2 
+$ docker exec tick-server ss -tln
+State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess
+LISTEN 0      16           0.0.0.0:9007       0.0.0.0:*          
+LISTEN 0      4096      127.0.0.11:42905      0.0.0.0:*          
+$ docker rm -f tick-server
+tick-server
+$ docker run -d --name tick-server --network quantnet tickfeed:1.0 tick-server --port 9007 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000 --delay-ms 2
+05ea7cc6d368ea14974f39bd43cdc4dc9d21365e7bb86c80b6168ff75060dbb2
+$ docker run --rm --network quantnet tickfeed:1.0 tick-client --host tick-server --port 9007 --sma 12 --rsi 21 &
+$ docker exec tick-server ss -tn state established
+Recv-Q Send-Q Local Address:Port Peer Address:Port Process
+0      0         172.30.0.2:9007   172.30.0.3:39474
+$ docker exec tick-server cat /proc/sys/net/ipv4/ip_local_port_range
+32768	60999
+$ wait
+symbol      GOLF
+received    1000 котировок, 29004 байт за 1001 вызовов recv, 2436.2 мс
+per recv    29.0 байт в среднем (буфер 4096 байт)
+last        102.58
+sma(12)     102.6083
+rsi(21)     48.5900
+$ docker exec tick-server ss -tan
+State     Recv-Q Send-Q Local Address:Port  Peer Address:Port Process
+LISTEN    0      4096      127.0.0.11:38547      0.0.0.0:*           
+LISTEN    0      16           0.0.0.0:9007       0.0.0.0:*           
+TIME-WAIT 0      0         172.30.0.2:9007    172.30.0.3:39474       

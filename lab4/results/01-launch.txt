@@ -1,0 +1,31 @@
+$ sw_vers -productVersion
+27.2.1
+$ docker version --format '{{.Server.Version}}'
+29.10.1
+$ docker info --format '{{.OSType}}/{{.Architecture}}'
+linux/aarch64
+$ docker image inspect tickfeed:1.0 --format '{{.Os}}/{{.Architecture}}'
+linux/arm64
+$ docker network create --subnet 172.30.0.0/24 quantnet
+a138ae6dd7d384e7c93501d2701e62e833b1e9706107a4d20cc566398488f703
+$ docker run -d --name tick-server --network quantnet tickfeed:1.0 tick-server --port 9007 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000
+bb88400522cf09ae54bfaff46cb3e28444facbe57c7c0c8ea2e50092025bca27
+$ docker run --rm --network quantnet tickfeed:1.0 tick-client --host tick-server --port 9007 --sma 12 --rsi 21
+symbol      GOLF
+received    1000 котировок, 29004 байт за 52 вызовов recv, 0.6 мс
+per recv    557.8 байт в среднем (буфер 4096 байт)
+last        102.58
+sma(12)     102.6083
+rsi(21)     48.5900
+$ quant-cli --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000 --sma 12 --rsi 21 --csv ticks.csv
+symbol      GOLF
+ticks       1000
+first       102.46
+last        102.58
+mean        103.1116
+sma(12)     102.6083
+ema(11)     102.5916
+rsi(21)     48.5900
+volatility  0.000424
+max_dd      0.015490
+Сумма длин 1000 строк сетевого формата + 4 байта END: 29004 байт

@@ -1,0 +1,28 @@
+$ docker rm -f tick-server
+tick-server
+$ docker run -d --name tick-server --network quantnet tickfeed:split tick-server --port 9007 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000 --split
+b4330f3feec10d072287103a801c9d2a3d642290a1dc771ad6f7954a6581d122
+$ docker run --rm --network quantnet tickfeed:split tick-client --host tick-server --port 9007 --sma 12 --rsi 21
+symbol      GOLF
+received    1000 котировок, 29004 байт за 40 вызовов recv, 0.9 мс
+per recv    725.1 байт в среднем (буфер 4096 байт)
+last        102.58
+sma(12)     102.6083
+rsi(21)     48.5900
+$ docker run --rm --network quantnet tickfeed:split tick-client --host tick-server --port 9007 --sma 12 --rsi 21 --chunk 10
+symbol      GOLF
+received    1000 котировок, 29004 байт за 2901 вызовов recv, 1.1 мс
+per recv    10.0 байт в среднем (буфер 10 байт)
+last        102.58
+sma(12)     102.6083
+rsi(21)     48.5900
+$ docker run --rm --network quantnet tickfeed:broken-lab6 tick-client --host tick-server --port 9007 --sma 12 --rsi 21 --chunk 10
+ошибка разбора: recv вернул 10 байт без одной полной строки
+Код завершения: 1
+$ docker run --rm --network quantnet tickfeed:split tick-client --host tick-server --port 9007 --sma 12 --rsi 21 --chunk 10
+symbol      GOLF
+received    1000 котировок, 29004 байт за 2902 вызовов recv, 1.1 мс
+per recv    10.0 байт в среднем (буфер 10 байт)
+last        102.58
+sma(12)     102.6083
+rsi(21)     48.5900

@@ -1,0 +1,25 @@
+$ docker rm -f tick-server
+tick-server
+$ docker run -d --name tick-server --network quantnet tickfeed:1.0 tick-server --port 9007 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000
+cf1d0a165c883d8d2657c19ebfed107e1f9ed1378d3840f3fab9a3ea369d8b81
+$ docker run --rm --network quantnet tickfeed:1.0 tick-client --host tick-server --port 9007 --sma 12 --rsi 21 --chunk 4096
+symbol      GOLF
+received    1000 котировок, 29004 байт за 42 вызовов recv, 0.6 мс
+per recv    690.6 байт в среднем (буфер 4096 байт)
+last        102.58
+sma(12)     102.6083
+rsi(21)     48.5900
+$ docker run --rm --network quantnet tickfeed:1.0 tick-client --host tick-server --port 9007 --sma 12 --rsi 21 --chunk 64
+symbol      GOLF
+received    1000 котировок, 29004 байт за 456 вызовов recv, 0.7 мс
+per recv    63.6 байт в среднем (буфер 64 байт)
+last        102.58
+sma(12)     102.6083
+rsi(21)     48.5900
+$ docker run --rm --network quantnet tickfeed:1.0 tick-client --host tick-server --port 9007 --sma 12 --rsi 21 --chunk 16
+symbol      GOLF
+received    1000 котировок, 29004 байт за 1814 вызовов recv, 0.9 мс
+per recv    16.0 байт в среднем (буфер 16 байт)
+last        102.58
+sma(12)     102.6083
+rsi(21)     48.5900

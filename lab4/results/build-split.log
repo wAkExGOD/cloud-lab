@@ -1,0 +1,88 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.feed
+#1 transferring dockerfile: 921B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/ubuntu:24.04
+#2 DONE 0.5s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 78B done
+#3 DONE 0.0s
+
+#4 [build 1/5] FROM docker.io/library/ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+#4 resolve docker.io/library/ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391 done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 5.58kB done
+#5 DONE 0.0s
+
+#6 [build 2/5] RUN apt-get update && apt-get install -y --no-install-recommends build-essential cmake     && rm -rf /var/lib/apt/lists/*
+#6 CACHED
+
+#7 [build 3/5] WORKDIR /src
+#7 CACHED
+
+#8 [build 4/5] COPY . .
+#8 DONE 0.0s
+
+#9 [build 5/5] RUN cmake -S . -B build -DCMAKE_BUILD_TYPE=Release  && cmake --build build -j  && ctest --test-dir build --output-on-failure
+#9 0.084 -- The CXX compiler identification is GNU 13.3.0
+#9 0.089 -- Detecting CXX compiler ABI info
+#9 0.122 -- Detecting CXX compiler ABI info - done
+#9 0.126 -- Check for working CXX compiler: /usr/bin/c++ - skipped
+#9 0.127 -- Detecting CXX compile features
+#9 0.127 -- Detecting CXX compile features - done
+#9 0.128 -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+#9 0.162 -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+#9 0.163 -- Found Threads: TRUE  
+#9 0.163 -- Configuring done (0.1s)
+#9 0.166 -- Generating done (0.0s)
+#9 0.167 -- Build files have been written to: /src/build
+#9 0.182 [  8%] Building CXX object core/CMakeFiles/quant_core.dir/src/tickgen.cpp.o
+#9 0.182 [ 16%] Building CXX object core/CMakeFiles/quant_core.dir/src/indicators.cpp.o
+#9 0.182 [ 25%] Building CXX object core/CMakeFiles/quant_core.dir/src/stats.cpp.o
+#9 0.336 [ 33%] Linking CXX static library libquant_core.a
+#9 0.346 [ 33%] Built target quant_core
+#9 0.352 [ 50%] Building CXX object apps/quant-cli/CMakeFiles/quant-cli.dir/main.cpp.o
+#9 0.352 [ 50%] Building CXX object apps/tick-feed/CMakeFiles/tick-server.dir/server.cpp.o
+#9 0.352 [ 66%] Building CXX object tests/CMakeFiles/test_core.dir/test_core.cpp.o
+#9 0.352 [ 66%] Building CXX object apps/tick-feed/CMakeFiles/tick-client.dir/client.cpp.o
+#9 0.508 [ 75%] Linking CXX executable test_core
+#9 0.536 [ 75%] Built target test_core
+#9 0.571 [ 83%] Linking CXX executable tick-client
+#9 0.598 [ 83%] Built target tick-client
+#9 0.612 [ 91%] Linking CXX executable tick-server
+#9 0.636 [ 91%] Built target tick-server
+#9 0.639 [100%] Linking CXX executable quant-cli
+#9 0.663 [100%] Built target quant-cli
+#9 0.668 Internal ctest changing into directory: /src/build
+#9 0.669 Test project /src/build
+#9 0.669     Start 1: core_unit_tests
+#9 0.670 1/1 Test #1: core_unit_tests ..................   Passed    0.00 sec
+#9 0.670 
+#9 0.670 100% tests passed, 0 tests failed out of 1
+#9 0.670 
+#9 0.670 Total Test time (real) =   0.00 sec
+#9 DONE 0.7s
+
+#10 [stage-1 2/4] RUN apt-get update && apt-get install -y --no-install-recommends iproute2 iputils-ping dnsutils netcat-openbsd     && rm -rf /var/lib/apt/lists/*     && useradd --system --uid 10001 quant
+#10 CACHED
+
+#11 [stage-1 3/4] COPY --from=build /src/build/apps/tick-feed/tick-server /usr/local/bin/
+#11 DONE 0.0s
+
+#12 [stage-1 4/4] COPY --from=build /src/build/apps/tick-feed/tick-client /usr/local/bin/
+#12 DONE 0.0s
+
+#13 exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:53ec9c32cd357af7f6db48e3d2fb982ab52da5c0b54dae2481381613ce6dd279 done
+#13 exporting config sha256:4a3d381eb561a999f66987397b3e83f5eac63c48c29535f400b2354f8ccc9242 done
+#13 exporting attestation manifest sha256:37f6e185c930d240be140f9fca45bec7d1fee4fef70ea9cfa557077f6c8b6f91 done
+#13 exporting manifest list sha256:7c8df3312241e0acc60d737ed949b2f24a05e062c6690c002c6c42b523084aff done
+#13 naming to docker.io/library/tickfeed:split done
+#13 unpacking to docker.io/library/tickfeed:split done
+#13 DONE 0.0s

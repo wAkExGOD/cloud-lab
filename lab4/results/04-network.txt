@@ -1,0 +1,25 @@
+$ docker run --rm --network quantnet --entrypoint sh tickfeed:1.0 -c 'getent hosts tick-server; grep ^nameserver /etc/resolv.conf'
+172.30.0.2      tick-server
+nameserver 127.0.0.11
+$ docker run --rm tickfeed:1.0 tick-client --host tick-server --port 9007 --sma 12 --rsi 21
+getaddrinfo: Name or service not known
+Код завершения: 1
+$ docker logs tick-server
+tick-server: GOLF, порт 9007, котировок на клиента 1000
+клиенту 172.30.0.3:39488 передано 1000 котировок
+клиенту 172.30.0.3:39490 передано 1000 котировок
+клиенту 172.30.0.3:39506 передано 1000 котировок
+$ docker rm -f tick-server
+tick-server
+$ docker run -d --name tick-server --network quantnet -p 127.0.0.1:9007:9007 tickfeed:1.0 tick-server --port 9007 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000
+881964b77bd211474485777892af09dea1faf617ba80ef468a349eed534c4a32
+$ tick-client --host 127.0.0.1 --port 9007 --sma 12 --rsi 21
+symbol      GOLF
+received    1000 котировок, 29004 байт за 8 вызовов recv, 3.4 мс
+per recv    3625.5 байт в среднем (буфер 4096 байт)
+last        102.58
+sma(12)     102.6083
+rsi(21)     48.5900
+$ docker logs tick-server
+tick-server: GOLF, порт 9007, котировок на клиента 1000
+клиенту 172.30.0.1:57924 передано 1000 котировок

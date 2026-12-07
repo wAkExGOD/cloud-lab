@@ -1,0 +1,16 @@
+--- a/apps/tick-feed/client.cpp
++++ b/apps/tick-feed/client.cpp
+@@ -46,7 +46,12 @@
+     if (n <= 0) break;
+     ++reads;
+     bytes += n;
+-    buffer.append(chunk.data(), static_cast<size_t>(n));
++    buffer.assign(chunk.data(), static_cast<size_t>(n));
++    if (buffer.find('\n') != buffer.size() - 1) {
++      std::fprintf(stderr, "ошибка разбора: recv вернул %zd байт без одной полной строки\n", n);
++      close(fd);
++      return 1;
++    }
+     std::size_t pos;
+     while ((pos = buffer.find('\n')) != std::string::npos) {
+       const std::string line = buffer.substr(0, pos);
