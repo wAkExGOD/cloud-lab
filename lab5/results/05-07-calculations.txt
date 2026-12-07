@@ -1,0 +1,21 @@
+JSON              72.17341 B/tick, 623,578,262.4 B/day, 211.974667 GiB/year-volume
+Protobuf          20.96883 B/tick, 181,170,691.2 B/day, 61.585849 GiB/year-volume
+
+Athena: sample then annual inventory (scan bytes, billed MiB, USD)
+1. 14,773,031 B / 15 MiB / 0.000071526 USD | 93,176,461,123.2 B / 88,860 MiB / 0.423717499 USD
+2. 2,987,837 B / 10 MiB / 0.000047684 USD | 258,149,116.8 B / 247 MiB / 0.001177788 USD
+3. 1,004,184 B / 10 MiB / 0.000047684 USD | 86,761,497.6 B / 83 MiB / 0.000395775 USD
+4. 160,457 B / 10 MiB / 0.000047684 USD | 13,863,484.8 B / 14 MiB / 0.000066757 USD
+Annual billed price ratio: 6347.143x
+
+S3: yearly inventory GiB, Standard/Glacier IR monthly, Standard/Glacier IR for 12 months
+CSV                  86.777342 GiB   1.995879 / 0.347109 USD/month   23.950546 / 4.165312 USD / 12 months
+Parquet Snappy       29.539390 GiB   0.679406 / 0.118158 USD/month   8.152872 / 1.417891 USD / 12 months
+Parquet ZSTD         19.403850 GiB   0.446289 / 0.077615 USD/month   5.355463 / 0.931385 USD / 12 months
+Parquet без сжатия   38.776092 GiB   0.891850 / 0.155104 USD/month   10.702201 / 1.861252 USD / 12 months
+Parquet Snappy: Glue 0.073333 USD / 1.316473 USD/month = 0.055704 months; if each of two operations takes 10 minutes: 0.111409 months
+Parquet ZSTD: Glue 0.073333 USD / 1.549590 USD/month = 0.047324 months; if each of two operations takes 10 minutes: 0.094649 months
+
+Lifecycle (both zones, CSV and Snappy):
+100,000 ticks/day: 1.346258 GiB, 0.030964 -> 0.007487 USD/month, reduction 75.82%
+8,640,000 ticks/day: 116.316732 GiB, 2.675285 -> 0.646912 USD/month, reduction 75.82%

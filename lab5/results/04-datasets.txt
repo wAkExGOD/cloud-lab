@@ -1,0 +1,29 @@
+$ docker run --rm -v /tmp/quantflow-lab7/datasets/snappy:/work/lake lake:1.0 python make_dataset.py --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --per-day 100000 --days 5 --compression snappy --align-event-date
+котировок           500000
+raw (CSV)             14773031 байт    29.55 байт на котировку
+curated (Parquet)      5028805 байт    10.06 байт на котировку
+отношение           2.94
+$ docker run --rm -v /tmp/quantflow-lab7/datasets/snappy:/work/lake lake:1.0 sh -c 'find lake -type f | sort'
+lake/curated/ticks/dt=2026-01-05/part-0000.parquet
+lake/curated/ticks/dt=2026-01-06/part-0000.parquet
+lake/curated/ticks/dt=2026-01-07/part-0000.parquet
+lake/curated/ticks/dt=2026-01-08/part-0000.parquet
+lake/curated/ticks/dt=2026-01-09/part-0000.parquet
+lake/raw/ticks/dt=2026-01-05/part-0000.csv
+lake/raw/ticks/dt=2026-01-06/part-0000.csv
+lake/raw/ticks/dt=2026-01-07/part-0000.csv
+lake/raw/ticks/dt=2026-01-08/part-0000.csv
+lake/raw/ticks/dt=2026-01-09/part-0000.csv
+$ docker run --rm -v /tmp/quantflow-lab7/datasets/snappy:/work/lake lake:1.0 sh -c 'head -2 lake/raw/ticks/dt=2026-01-05/part-0000.csv'
+symbol,ts_ms,price_cents,volume
+GOLF,1767571200000,10246,991
+$ docker run --rm -v /tmp/quantflow-lab7/datasets/zstd:/work/lake lake:1.0 python make_dataset.py --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --per-day 100000 --days 5 --compression zstd --align-event-date
+котировок           500000
+raw (CSV)             14773031 байт    29.55 байт на котировку
+curated (Parquet)      3303324 байт     6.61 байт на котировку
+отношение           4.47
+$ docker run --rm -v /tmp/quantflow-lab7/datasets/none:/work/lake lake:1.0 python make_dataset.py --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --per-day 100000 --days 5 --compression none --align-event-date
+котировок           500000
+raw (CSV)             14773031 байт    29.55 байт на котировку
+curated (Parquet)      6601267 байт    13.20 байт на котировку
+отношение           2.24

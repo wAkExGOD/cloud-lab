@@ -1,0 +1,27 @@
+$ docker version --format '{{.Server.Version}}'
+29.10.1
+$ docker image inspect serbench:1.0 --format '{{.Os}}/{{.Architecture}}'
+linux/arm64
+$ docker create serbench:1.0 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000
+4f33e00d76b8580fd486487cd88a1e66cc04f906d44715cc2715871cf8f2be3d
+$ docker start -a 4f33e00d76b8580fd486487cd88a1e66cc04f906d44715cc2715871cf8f2be3d
+ticks            1000
+json   bytes     73001
+proto  bytes     20974
+ratio  json/pb   3.48
+encode json/pb   173 / 26 мкс
+decode json/pb   460 / 96 мкс
+roundtrip ok     yes
+first tick hex   0a 04 47 4f 4c 46 10 80 d0 ea b6 b7 33 18 86 50 20 df 07 (19 байт)
+$ docker cp 4f33e00d76b8580fd486487cd88a1e66cc04f906d44715cc2715871cf8f2be3d:/data/ticks.pb lab5/results/ticks-v1.pb
+$ docker rm 4f33e00d76b8580fd486487cd88a1e66cc04f906d44715cc2715871cf8f2be3d
+4f33e00d76b8580fd486487cd88a1e66cc04f906d44715cc2715871cf8f2be3d
+$ docker run --rm serbench:1.0 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 100000
+ticks            100000
+json   bytes     7217341
+proto  bytes     2096883
+ratio  json/pb   3.44
+encode json/pb   15312 / 5128 мкс
+decode json/pb   44398 / 6582 мкс
+roundtrip ok     yes
+first tick hex   0a 04 47 4f 4c 46 10 80 d0 ea b6 b7 33 18 86 50 20 df 07 (19 байт)

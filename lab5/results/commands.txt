@@ -1,0 +1,30 @@
+# Фактически выполненные команды из корня репозитория.
+# Переносимый вариант команд и подготовка временных копий описаны в lab5/README.md.
+$ docker build --progress plain -t serbench:1.0 -f lab5/files/quantflow/docker/Dockerfile.serialize lab5/files/quantflow
+$ docker build --progress plain -t lake:1.0 lab5/files/datalake
+$ docker version --format '{{.Server.Version}}'
+$ docker image inspect serbench:1.0 --format '{{.Os}}/{{.Architecture}}'
+$ docker create serbench:1.0 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000
+$ docker start -a 4f33e00d76b8580fd486487cd88a1e66cc04f906d44715cc2715871cf8f2be3d
+$ docker cp 4f33e00d76b8580fd486487cd88a1e66cc04f906d44715cc2715871cf8f2be3d:/data/ticks.pb lab5/results/ticks-v1.pb
+$ docker rm 4f33e00d76b8580fd486487cd88a1e66cc04f906d44715cc2715871cf8f2be3d
+$ docker run --rm serbench:1.0 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 100000
+$ docker create --entrypoint quant-cli serbench:1.0 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000 --csv /data/ticks.csv
+$ docker start -a d0dadccf6010a09c37443f22e6770d0ac23b6ad87ffbf82b074e876b1136e835
+$ docker cp d0dadccf6010a09c37443f22e6770d0ac23b6ad87ffbf82b074e876b1136e835:/data/ticks.csv /tmp/quantflow-lab7/ticks.csv
+$ head -2 /tmp/quantflow-lab7/ticks.csv
+$ docker rm d0dadccf6010a09c37443f22e6770d0ac23b6ad87ffbf82b074e876b1136e835
+$ docker build --progress plain -t serbench:venue-v2 -f /Users/wake/Documents/bsu/cloud-lab/lab5/files/quantflow/docker/Dockerfile.serialize /Users/wake/Documents/bsu/cloud-lab/lab5/files/quantflow
+$ docker run --rm serbench:venue-v2 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000
+$ docker run --rm -i serbench:venue-v2 --read-pb /dev/stdin < lab5/results/ticks-v1.pb
+$ docker build --progress plain -t serbench:volume-v6 -f /var/folders/kb/7m7q5zj93vng93lw0tj2zn7r0000gn/T/lab7-renumber-kqxi2xc6/quantflow/docker/Dockerfile.serialize /var/folders/kb/7m7q5zj93vng93lw0tj2zn7r0000gn/T/lab7-renumber-kqxi2xc6/quantflow
+$ docker run --rm -i serbench:volume-v6 --read-pb /dev/stdin < lab5/results/ticks-v1.pb
+$ docker run --rm -i serbench:venue-v2 --read-pb /dev/stdin < lab5/results/ticks-v1.pb
+$ docker build --progress plain -t lake:1.0 /Users/wake/Documents/bsu/cloud-lab/lab5/files/datalake
+$ docker run --rm -v /tmp/quantflow-lab7/datasets/snappy:/work/lake lake:1.0 python make_dataset.py --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --per-day 100000 --days 5 --compression snappy --align-event-date
+$ docker run --rm -v /tmp/quantflow-lab7/datasets/snappy:/work/lake lake:1.0 sh -c 'find lake -type f | sort'
+$ docker run --rm -v /tmp/quantflow-lab7/datasets/snappy:/work/lake lake:1.0 sh -c 'head -2 lake/raw/ticks/dt=2026-01-05/part-0000.csv'
+$ docker run --rm -v /tmp/quantflow-lab7/datasets/snappy:/work/lake lake:1.0 python query_cost.py 2026-01-07
+$ docker run --rm -v /tmp/quantflow-lab7/datasets/zstd:/work/lake lake:1.0 python make_dataset.py --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --per-day 100000 --days 5 --compression zstd --align-event-date
+$ docker run --rm -v /tmp/quantflow-lab7/datasets/none:/work/lake lake:1.0 python make_dataset.py --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --per-day 100000 --days 5 --compression none --align-event-date
+$ python3 lab5/results/calculate.py > lab5/results/05-07-calculations.txt

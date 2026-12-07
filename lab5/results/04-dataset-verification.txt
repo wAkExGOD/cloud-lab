@@ -1,0 +1,29 @@
+$ docker run --rm -i -v /tmp/quantflow-lab7/datasets:/datasets:ro lake:1.0 python - <<PY
+from datetime import datetime, timezone
+from pathlib import Path
+import pyarrow.compute as pc
+import pyarrow.csv as csv
+import pyarrow.parquet as pq
+
+root = Path('/datasets')
+partitions = sorted((root / 'snappy/raw/ticks').glob('dt=*'))
+assert len(partitions) == 5
+for part in partitions:
+    day = part.name.split('=', 1)[1]
+    raw = csv.read_csv(part / 'part-0000.csv')
+    assert raw.num_rows == 100_000
+    bounds = pc.min_max(raw['ts_ms']).as_py()
+    assert all(datetime.fromtimestamp(v / 1000, timezone.utc).date().isoformat() == day for v in bounds.values())
+    for codec in ('snappy', 'zstd', 'none'):
+        file = root / codec / 'curated/ticks' / part.name / 'part-0000.parquet'
+        assert pq.ParquetFile(file).read().equals(raw)
+    print(f'{day}: 100000 строк; даты события совпадают; CSV и все три версии Parquet совпадают')
+    if day == '2026-01-07':
+        print(f"Локальная сверка AVG(price_cents): {pc.mean(raw['price_cents']).as_py():.5f} коп.")
+PY
+2026-01-05: 100000 строк; даты события совпадают; CSV и все три версии Parquet совпадают
+2026-01-06: 100000 строк; даты события совпадают; CSV и все три версии Parquet совпадают
+2026-01-07: 100000 строк; даты события совпадают; CSV и все три версии Parquet совпадают
+Локальная сверка AVG(price_cents): 10568.05020 коп.
+2026-01-08: 100000 строк; даты события совпадают; CSV и все три версии Parquet совпадают
+2026-01-09: 100000 строк; даты события совпадают; CSV и все три версии Parquet совпадают

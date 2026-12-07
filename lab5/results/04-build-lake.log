@@ -1,0 +1,87 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 212B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 ...
+
+#3 [auth] library/python:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 1.7s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 7.41kB done
+#5 DONE 0.0s
+
+#6 [1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#6 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 done
+#6 sha256:226fb6b313b12ce882faf519cb42d6e89f8063b552103e61753eb9573b63fd13 0B / 248B 0.2s
+#6 sha256:b37b16754da2430b6225ca41d206fdf4b06d72f378fa321a86dc20ee5823f6d8 0B / 1.27MB 0.2s
+#6 sha256:cb82b968e30a0eaf3f0c3a4e1a996dacd981119f68d33d1febff34c1122fb106 0B / 12.06MB 0.2s
+#6 sha256:226fb6b313b12ce882faf519cb42d6e89f8063b552103e61753eb9573b63fd13 248B / 248B 0.2s done
+#6 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 0B / 30.20MB 0.2s
+#6 sha256:cb82b968e30a0eaf3f0c3a4e1a996dacd981119f68d33d1febff34c1122fb106 4.19MB / 12.06MB 0.6s
+#6 sha256:cb82b968e30a0eaf3f0c3a4e1a996dacd981119f68d33d1febff34c1122fb106 12.06MB / 12.06MB 0.7s done
+#6 sha256:b37b16754da2430b6225ca41d206fdf4b06d72f378fa321a86dc20ee5823f6d8 1.27MB / 1.27MB 0.8s done
+#6 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 4.19MB / 30.20MB 0.9s
+#6 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 13.63MB / 30.20MB 1.1s
+#6 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 15.73MB / 30.20MB 1.2s
+#6 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 20.97MB / 30.20MB 1.4s
+#6 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 24.12MB / 30.20MB 1.5s
+#6 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 26.21MB / 30.20MB 1.7s
+#6 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 30.20MB / 30.20MB 1.8s done
+#6 extracting sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6
+#6 extracting sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 0.3s done
+#6 DONE 2.2s
+
+#6 [1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#6 extracting sha256:b37b16754da2430b6225ca41d206fdf4b06d72f378fa321a86dc20ee5823f6d8 0.0s done
+#6 extracting sha256:cb82b968e30a0eaf3f0c3a4e1a996dacd981119f68d33d1febff34c1122fb106 0.1s done
+#6 DONE 2.3s
+
+#6 [1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#6 extracting sha256:226fb6b313b12ce882faf519cb42d6e89f8063b552103e61753eb9573b63fd13 done
+#6 DONE 2.3s
+
+#7 [2/5] WORKDIR /work
+#7 DONE 0.1s
+
+#8 [3/5] COPY requirements.txt .
+#8 DONE 0.0s
+
+#9 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+#9 0.948 Collecting pyarrow==22.0.0 (from -r requirements.txt (line 1))
+#9 1.094   Downloading pyarrow-22.0.0-cp312-cp312-manylinux_2_28_aarch64.whl.metadata (3.2 kB)
+#9 1.132 Downloading pyarrow-22.0.0-cp312-cp312-manylinux_2_28_aarch64.whl (45.0 MB)
+#9 2.873    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.0/45.0 MB 27.7 MB/s eta 0:00:00
+#9 2.920 Installing collected packages: pyarrow
+#9 3.490 Successfully installed pyarrow-22.0.0
+#9 3.490 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#9 3.659 
+#9 3.659 [notice] A new release of pip is available: 25.0.1 -> 26.3
+#9 3.659 [notice] To update, run: pip install --upgrade pip
+#9 DONE 3.7s
+
+#10 [5/5] COPY tickgen.py make_dataset.py query_cost.py ./
+#10 DONE 0.0s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 2.5s done
+#11 exporting manifest sha256:422291f69394eaeb3e0395376515ee8752342baac0e3dd60569da4dd9174b861
+#11 exporting manifest sha256:422291f69394eaeb3e0395376515ee8752342baac0e3dd60569da4dd9174b861 done
+#11 exporting config sha256:21a02b75a64164cd075b03aa181528d3b991344d3cedb806e9e608f9e3967abf done
+#11 exporting attestation manifest sha256:7f2f756d342a5639ec5c371b4c65449b042147740059032c7dd0875711760b22 done
+#11 exporting manifest list sha256:57e324090e2915d0ceb7b45fd195799bfb7ab26c43353638afecf59ca4744127 done
+#11 naming to docker.io/library/lake:1.0 done
+#11 unpacking to docker.io/library/lake:1.0
+#11 unpacking to docker.io/library/lake:1.0 0.4s done
+#11 DONE 3.0s

@@ -1,0 +1,43 @@
+$ docker build --progress plain -t lake:1.0 /Users/wake/Documents/bsu/cloud-lab/lab5/files/datalake
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 212B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 0.5s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 3.93kB done
+#4 DONE 0.0s
+
+#5 [1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#5 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 done
+#5 DONE 0.0s
+
+#6 [2/5] WORKDIR /work
+#6 CACHED
+
+#7 [3/5] COPY requirements.txt .
+#7 CACHED
+
+#8 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+#8 CACHED
+
+#9 [5/5] COPY tickgen.py make_dataset.py query_cost.py ./
+#9 DONE 0.0s
+
+#10 exporting to image
+#10 exporting layers done
+#10 exporting manifest sha256:01e8d3633bd396cc09477ccb733d5048e6b4e0d580fdd86e57dab795205874d7 done
+#10 exporting config sha256:b0eed4eacd9d36d27c9f18311d4116fa51d3e9166766803c64f7a91014ddba4c done
+#10 exporting attestation manifest sha256:51e8d995a505359c9d7bab8f4987439f2793627937df97480eda5e78a3a0f796 done
+#10 exporting manifest list sha256:afc154fa63fcebd91c8ea1dfa84d4c8397a21b29c880969b0637b9b8e80026ec done
+#10 naming to docker.io/library/lake:1.0 done
+#10 unpacking to docker.io/library/lake:1.0 done
+#10 DONE 0.0s

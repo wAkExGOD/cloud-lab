@@ -1,0 +1,24 @@
+$ docker run --rm serbench:venue-v2 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000
+ticks            1000
+json   bytes     73001
+proto  bytes     27974
+ratio  json/pb   2.61
+encode json/pb   177 / 25 мкс
+decode json/pb   463 / 107 мкс
+roundtrip ok     yes
+first tick hex   0a 04 47 4f 4c 46 10 80 d0 ea b6 b7 33 18 86 50 20 df 07 2a 05 4c 4f 43 41 4c (26 байт)
+$ docker run --rm -i serbench:venue-v2 --read-pb /dev/stdin < lab5/results/ticks-v1.pb
+read ok          1000 ticks
+first tick       GOLF, ts_ms=1767225600000, price_cents=10246, volume=991, venue=""
+nonzero volumes  1000
+nonempty venues  0
+$ docker run --rm -i serbench:volume-v6 --read-pb /dev/stdin < lab5/results/ticks-v1.pb
+read ok          1000 ticks
+first tick       GOLF, ts_ms=1767225600000, price_cents=10246, volume=0, venue=""
+nonzero volumes  0
+nonempty venues  0
+$ docker run --rm -i serbench:venue-v2 --read-pb /dev/stdin < lab5/results/ticks-v1.pb
+read ok          1000 ticks
+first tick       GOLF, ts_ms=1767225600000, price_cents=10246, volume=991, venue=""
+nonzero volumes  1000
+nonempty venues  0

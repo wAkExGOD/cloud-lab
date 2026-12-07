@@ -1,0 +1,19 @@
+$ docker create --entrypoint quant-cli serbench:1.0 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000 --csv /data/ticks.csv
+d0dadccf6010a09c37443f22e6770d0ac23b6ad87ffbf82b074e876b1136e835
+$ docker start -a d0dadccf6010a09c37443f22e6770d0ac23b6ad87ffbf82b074e876b1136e835
+symbol      GOLF
+ticks       1000
+first       102.46
+last        102.58
+mean        103.1116
+sma(6)     102.5750
+ema(11)     102.5916
+rsi(9)     47.7392
+volatility  0.000424
+max_dd      0.015490
+$ docker cp d0dadccf6010a09c37443f22e6770d0ac23b6ad87ffbf82b074e876b1136e835:/data/ticks.csv /tmp/quantflow-lab7/ticks.csv
+$ head -2 /tmp/quantflow-lab7/ticks.csv
+symbol,ts_ms,price,volume
+GOLF,1767225600000,102.46,991
+$ docker rm d0dadccf6010a09c37443f22e6770d0ac23b6ad87ffbf82b074e876b1136e835
+d0dadccf6010a09c37443f22e6770d0ac23b6ad87ffbf82b074e876b1136e835

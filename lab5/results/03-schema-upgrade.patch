@@ -1,0 +1,57 @@
+--- a/proto/tick.proto
++++ b/proto/tick.proto
+@@ -8,6 +8,7 @@
+   int64  ts_ms    = 2;  // мс от 1970-01-01T00:00:00Z
+   int64  price_cents = 3;
+   int64  volume   = 4;
++  string venue    = 5;
+ }
+ 
+ message TickBatch {
+--- a/apps/serialize/main.cpp
++++ b/apps/serialize/main.cpp
+@@ -16,6 +16,7 @@
+   unsigned long long seed = 1037;
+   long long base = 5750, step = 10, interval = 500;
+   long count = 1000;
++  std::string read_path;
+   for (int i = 1; i + 1 < argc; i += 2) {
+     const std::string k = argv[i], v = argv[i + 1];
+     if (k == "--symbol") symbol = v;
+@@ -24,6 +25,28 @@
+     else if (k == "--step") step = std::stoll(v);
+     else if (k == "--interval") interval = std::stoll(v);
+     else if (k == "--count") count = std::stol(v);
++    else if (k == "--read-pb") read_path = v;
++  }
++  if (!read_path.empty()) {
++    std::ifstream input(read_path, std::ios::binary);
++    quant::v1::TickBatch saved;
++    if (!input || !saved.ParseFromIstream(&input) || saved.ticks_size() == 0) {
++      std::fprintf(stderr, "не удалось прочитать непустой TickBatch: %s\n", read_path.c_str());
++      return 1;
++    }
++    int with_volume = 0, with_venue = 0;
++    for (const auto& tick : saved.ticks()) {
++      with_volume += tick.volume() != 0;
++      with_venue += !tick.venue().empty();
++    }
++    const auto& first = saved.ticks(0);
++    std::printf("read ok          %d ticks\n", saved.ticks_size());
++    std::printf("first tick       %s, ts_ms=%lld, price_cents=%lld, volume=%lld, venue=\"%s\"\n",
++                first.symbol().c_str(), static_cast<long long>(first.ts_ms()),
++                static_cast<long long>(first.price_cents()), static_cast<long long>(first.volume()),
++                first.venue().c_str());
++    std::printf("nonzero volumes  %d\nnonempty venues  %d\n", with_volume, with_venue);
++    return 0;
+   }
+   quant::TickGenerator gen(symbol, seed, base, step, interval);
+   nlohmann::json arr = nlohmann::json::array();
+@@ -36,6 +59,7 @@
+     pt->set_ts_ms(t.ts_ms);
+     pt->set_price_cents(t.price_cents);
+     pt->set_volume(t.volume);
++    pt->set_venue("LOCAL");
+   }
+ 
+   auto t0 = Clock::now();
