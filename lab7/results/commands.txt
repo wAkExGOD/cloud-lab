@@ -1,0 +1,41 @@
+# Фактически выполненные команды из корня репозитория
+$ docker build --progress plain --target build -t quote-service:lab9-base-build -f /tmp/quantflow-lab9/baseline/services/quote-service/Dockerfile /tmp/quantflow-lab9/baseline
+$ docker build --progress plain -t quote-service:lab9-base -f /tmp/quantflow-lab9/baseline/services/quote-service/Dockerfile /tmp/quantflow-lab9/baseline
+$ docker build --progress plain -t quote-service:lab9 -f lab7/files/quantflow/services/quote-service/Dockerfile lab7/files/quantflow
+$ docker version --format '{{.Server.Version}}'
+$ docker image inspect quote-service:lab9 --format '{{.Os}}/{{.Architecture}}'
+$ docker network create grpcnet
+$ docker run -d --name qsrv --network grpcnet -p 127.0.0.1:50057:50057 -e SYMBOL=GOLF -e SEED=1259 -e BASE=10250 -e STEP=7 -e INTERVAL=500 -e SMA=12 -e RSI=21 -e PORT=50057 quote-service:lab9-base
+$ docker run --rm --network grpcnet quote-service:lab9-base quote-client --target qsrv:50057 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000 --sma 12 --rsi 21
+$ docker rm -f qsrv
+$ docker run -d --name qsrv --network grpcnet -p 127.0.0.1:50057:50057 -e SYMBOL=GOLF -e SEED=1259 -e BASE=10250 -e STEP=7 -e INTERVAL=500 -e SMA=12 -e RSI=21 -e PORT=50057 quote-service:lab9
+$ docker run --rm --network grpcnet quote-service:lab9 quote-client --target qsrv:50057 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000 --sma 12 --rsi 21
+$ docker run --rm quote-service:lab9-base-build sh -c 'find /src/build/gen -maxdepth 1 -type f | sort; grep -n -A 3 -E '"'"'class (Quote final|IndicatorRequest final)'"'"' /src/build/gen/quote.pb.h; grep -n -A 5 -E '"'"'class Stub final|class Service :'"'"' /src/build/gen/quote.grpc.pb.h; grep -n '"'"'protoc'"'"' /src/build/CMakeFiles/quote_proto.dir/build.make | head -2'
+$ docker run --rm --network grpcnet quote-service:lab9 quote-client --target qsrv:50057 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000 --sma 12 --rsi 21 --only unary
+$ docker run --rm --network grpcnet quote-service:lab9 quote-client --target qsrv:50057 --symbol ZZZZ --seed 1259 --base 10250 --step 7 --interval 500 --count 1000 --sma 12 --rsi 21 --only unary
+$ docker run --rm --network grpcnet quote-service:lab9 quote-client --target qsrv:50057 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 21 --sma 12 --rsi 21 --only unary
+$ docker run --rm --network grpcnet quote-service:lab9 quote-client --target qsrv:50057 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000 --sma 12 --rsi 21 --only stream --delay-ms 5 --deadline-ms 300
+$ docker logs qsrv
+$ docker run --rm --network grpcnet quote-service:lab9 quote-client --target 127.0.0.1:50058 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000 --sma 12 --rsi 21 --only unary
+$ docker run --rm --network grpcnet quote-service:lab9 quote-client --target qsrv:50057 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000 --sma 12 --rsi 21 --only batches --batch 10
+$ docker run --rm --network grpcnet quote-service:lab9 quote-client --target qsrv:50057 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1003 --sma 12 --rsi 21 --only batches --batch 10
+$ docker run --rm --network grpcnet quote-service:lab9 quote-client --target qsrv:50057 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 5 --sma 12 --rsi 21 --only batches --batch 10
+$ docker run --rm --network grpcnet quote-service:lab9 quote-client --target qsrv:50057 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000 --sma 12 --rsi 21 --only batches --batch 0
+$ docker run --rm --network grpcnet quote-service:lab9 quote-client --target qsrv:50057 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000 --sma 12 --rsi 21 --only batches --batch -2
+$ docker run --rm --network grpcnet quote-service:lab9 quote-client --target qsrv:50057 --symbol ZZZZ --seed 1259 --base 10250 --step 7 --interval 500 --count 1000 --sma 12 --rsi 21 --only batches --batch 10
+$ docker run --rm --network grpcnet quote-service:lab9 quote-client --target qsrv:50057 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 0 --sma 12 --rsi 21 --only batches --batch 10
+$ docker run -d --name qclient --network grpcnet --entrypoint sleep quote-service:lab9 infinity
+$ docker exec qclient quote-client --target qsrv:50057 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000 --sma 12 --rsi 21 --only unary
+$ docker exec qsrv sh -c 'cat /sys/class/net/eth0/statistics/tx_bytes'
+$ docker exec qclient quote-client --target qsrv:50057 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000 --sma 12 --rsi 21 --only stream
+$ docker exec qsrv sh -c 'cat /sys/class/net/eth0/statistics/tx_bytes'
+$ docker exec qclient quote-client --target qsrv:50057 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000 --sma 12 --rsi 21 --only batches --batch 1
+$ docker exec qsrv sh -c 'cat /sys/class/net/eth0/statistics/tx_bytes'
+$ docker exec qclient quote-client --target qsrv:50057 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000 --sma 12 --rsi 21 --only batches --batch 10
+$ docker exec qsrv sh -c 'cat /sys/class/net/eth0/statistics/tx_bytes'
+$ docker exec qclient quote-client --target qsrv:50057 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000 --sma 12 --rsi 21 --only batches --batch 100
+$ docker exec qsrv sh -c 'cat /sys/class/net/eth0/statistics/tx_bytes'
+$ docker exec qclient quote-client --target qsrv:50057 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000 --sma 12 --rsi 21 --only batches --batch 1000
+$ /tmp/quantflow-lab6-venv/bin/python -m grpc_tools.protoc -Ilab7/files/quantflow/proto --python_out=/tmp/quantflow-lab9/py-gen --grpc_python_out=/tmp/quantflow-lab9/py-gen lab7/files/quantflow/proto/quote.proto
+$ /tmp/quantflow-lab6-venv/bin/python /tmp/quantflow-lab9/py-gen/verify.py
+$ docker logs qsrv

@@ -1,0 +1,11 @@
+$ /tmp/quantflow-lab6-venv/bin/python -m grpc_tools.protoc -Ilab7/files/quantflow/proto --python_out=/tmp/quantflow-lab9/py-gen --grpc_python_out=/tmp/quantflow-lab9/py-gen lab7/files/quantflow/proto/quote.proto
+$ /tmp/quantflow-lab6-venv/bin/python /tmp/quantflow-lab9/py-gen/verify.py
+batch=1: Quote matched all 1003 by all fields and order; messages=1003, last batch=1
+batch=10: Quote matched all 1003 by all fields and order; messages=101, last batch=3
+batch=100: Quote matched all 1003 by all fields and order; messages=11, last batch=3
+batch=1000: Quote matched all 1003 by all fields and order; messages=2, last batch=3
+Explicit cancellation after first Quote: CANCELLED (1)
+$ docker logs qsrv
+quote-server слушает 0.0.0.0:50057
+StreamTicks: передача остановлена после 52 котировок
+StreamTicks: передача остановлена после 1 котировок

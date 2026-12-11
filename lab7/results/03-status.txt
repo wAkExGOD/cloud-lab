@@ -1,0 +1,17 @@
+$ docker run --rm --network grpcnet quote-service:lab9 quote-client --target qsrv:50057 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000 --sma 12 --rsi 21 --only unary
+unary   : GOLF count=1000 last=102.58 sma=102.6083 rsi=48.5900 (запрос 13 байт, статус 0)
+$ docker run --rm --network grpcnet quote-service:lab9 quote-client --target qsrv:50057 --symbol ZZZZ --seed 1259 --base 10250 --step 7 --interval 500 --count 1000 --sma 12 --rsi 21 --only unary
+GetIndicators: код 5, неизвестный инструмент ZZZZ
+Код завершения процесса: 1
+$ docker run --rm --network grpcnet quote-service:lab9 quote-client --target qsrv:50057 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 21 --sma 12 --rsi 21 --only unary
+GetIndicators: код 3, count должен превышать окна sma и rsi
+Код завершения процесса: 1
+$ docker run --rm --network grpcnet quote-service:lab9 quote-client --target qsrv:50057 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000 --sma 12 --rsi 21 --only stream --delay-ms 5 --deadline-ms 300
+stream  : получено 52 котировок в 52 сообщениях, Protobuf 988 байт, статус 4 (Deadline Exceeded)
+Код завершения процесса: 1
+$ docker logs qsrv
+quote-server слушает 0.0.0.0:50057
+StreamTicks: передача остановлена после 52 котировок
+$ docker run --rm --network grpcnet quote-service:lab9 quote-client --target 127.0.0.1:50058 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000 --sma 12 --rsi 21 --only unary
+GetIndicators: код 14, failed to connect to all addresses; last error: UNKNOWN: ipv4:127.0.0.1:50058: Failed to connect to remote host: Connection refused
+Код завершения процесса: 1

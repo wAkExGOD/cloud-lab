@@ -1,0 +1,28 @@
+$ docker run --rm quote-service:lab9-base-build sh -c 'find /src/build/gen -maxdepth 1 -type f | sort; grep -n -A 3 -E '"'"'class (Quote final|IndicatorRequest final)'"'"' /src/build/gen/quote.pb.h; grep -n -A 5 -E '"'"'class Stub final|class Service :'"'"' /src/build/gen/quote.grpc.pb.h; grep -n '"'"'protoc'"'"' /src/build/CMakeFiles/quote_proto.dir/build.make | head -2'
+/src/build/gen/quote.grpc.pb.cc
+/src/build/gen/quote.grpc.pb.h
+/src/build/gen/quote.pb.cc
+/src/build/gen/quote.pb.h
+78:class Quote final :
+79-    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:quant.v1.Quote) */ {
+80- public:
+81-  inline Quote() : Quote(nullptr) {}
+--
+264:class IndicatorRequest final :
+265-    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:quant.v1.IndicatorRequest) */ {
+266- public:
+267-  inline IndicatorRequest() : IndicatorRequest(nullptr) {}
+107:  class Stub final : public StubInterface {
+108-   public:
+109-    Stub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options = ::grpc::StubOptions());
+110-    ::grpc::Status GetIndicators(::grpc::ClientContext* context, const ::quant::v1::IndicatorRequest& request, ::quant::v1::IndicatorReply* response) override;
+111-    std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::quant::v1::IndicatorReply>> AsyncGetIndicators(::grpc::ClientContext* context, const ::quant::v1::IndicatorRequest& request, ::grpc::CompletionQueue* cq) {
+112-      return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::quant::v1::IndicatorReply>>(AsyncGetIndicatorsRaw(context, request, cq));
+--
+181:  class Service : public ::grpc::Service {
+182-   public:
+183-    Service();
+184-    virtual ~Service();
+185-    // 1. Унарный вызов: один запрос — один ответ
+186-    virtual ::grpc::Status GetIndicators(::grpc::ServerContext* context, const ::quant::v1::IndicatorRequest* request, ::quant::v1::IndicatorReply* response);
+74:	/usr/bin/protoc --proto_path=/src/services/quote-service/../../proto --cpp_out=/src/build/gen --grpc_out=/src/build/gen --plugin=protoc-gen-grpc=/usr/bin/grpc_cpp_plugin /src/services/quote-service/../../proto/quote.proto

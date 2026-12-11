@@ -1,0 +1,87 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 787B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/ubuntu:24.04
+#2 DONE 0.3s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 78B done
+#3 DONE 0.0s
+
+#4 [build 1/7] FROM docker.io/library/ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+#4 resolve docker.io/library/ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391 done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 27.16kB done
+#5 DONE 0.0s
+
+#6 [build 3/7] WORKDIR /src
+#6 CACHED
+
+#7 [build 2/7] RUN apt-get update && apt-get install -y --no-install-recommends         build-essential cmake libgrpc++-dev libprotobuf-dev protobuf-compiler protobuf-compiler-grpc     && rm -rf /var/lib/apt/lists/*
+#7 CACHED
+
+#8 [build 4/7] COPY core/ core/
+#8 CACHED
+
+#9 [build 5/7] COPY proto/ proto/
+#9 DONE 0.0s
+
+#10 [build 6/7] COPY services/quote-service/ services/quote-service/
+#10 DONE 0.0s
+
+#11 [build 7/7] RUN cmake -S services/quote-service -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j
+#11 0.087 -- The CXX compiler identification is GNU 13.3.0
+#11 0.092 -- Detecting CXX compiler ABI info
+#11 0.128 -- Detecting CXX compiler ABI info - done
+#11 0.132 -- Check for working CXX compiler: /usr/bin/c++ - skipped
+#11 0.132 -- Detecting CXX compile features
+#11 0.132 -- Detecting CXX compile features - done
+#11 0.170 -- Found Protobuf: /usr/lib/aarch64-linux-gnu/libprotobuf.so (found version "3.21.12") 
+#11 0.173 -- Found ZLIB: /usr/lib/aarch64-linux-gnu/libz.so (found version "1.3")  
+#11 0.185 -- Found OpenSSL: /usr/lib/aarch64-linux-gnu/libcrypto.so (found version "3.0.13")  
+#11 0.186 -- Found c-ares: /usr/lib/aarch64-linux-gnu/cmake/c-ares/c-ares-config.cmake (found version "1.27.0") 
+#11 0.186 -- Found Threads: TRUE  
+#11 0.191 -- Found PkgConfig: /usr/bin/pkg-config (found version "1.8.1") 
+#11 0.200 -- Found RE2 via pkg-config.
+#11 0.201 -- Configuring done (0.1s)
+#11 0.207 -- Generating done (0.0s)
+#11 0.208 -- Build files have been written to: /src/build
+#11 0.220 [  8%] Генерация кода gRPC из quote.proto
+#11 0.224 [ 33%] Building CXX object core/CMakeFiles/quant_core.dir/src/tickgen.cpp.o
+#11 0.224 [ 33%] Building CXX object core/CMakeFiles/quant_core.dir/src/indicators.cpp.o
+#11 0.224 [ 33%] Building CXX object core/CMakeFiles/quant_core.dir/src/stats.cpp.o
+#11 0.235 [ 50%] Building CXX object CMakeFiles/quote_proto.dir/gen/quote.pb.cc.o
+#11 0.235 [ 50%] Building CXX object CMakeFiles/quote_proto.dir/gen/quote.grpc.pb.cc.o
+#11 0.416 [ 58%] Linking CXX static library libquant_core.a
+#11 0.427 [ 58%] Built target quant_core
+#11 2.613 [ 66%] Linking CXX static library libquote_proto.a
+#11 2.625 [ 66%] Built target quote_proto
+#11 2.632 [ 75%] Building CXX object CMakeFiles/quote-server.dir/server.cpp.o
+#11 2.632 [ 83%] Building CXX object CMakeFiles/quote-client.dir/client.cpp.o
+#11 3.709 [ 91%] Linking CXX executable quote-server
+#11 3.772 [ 91%] Built target quote-server
+#11 3.990 [100%] Linking CXX executable quote-client
+#11 4.054 [100%] Built target quote-client
+#11 DONE 4.1s
+
+#12 [stage-1 2/3] RUN apt-get update && apt-get install -y --no-install-recommends libgrpc++1.51t64 libprotobuf32t64     && rm -rf /var/lib/apt/lists/* && useradd --system --uid 10001 app
+#12 CACHED
+
+#13 [stage-1 3/3] COPY --from=build /src/build/quote-server /src/build/quote-client /usr/local/bin/
+#13 DONE 0.0s
+
+#14 exporting to image
+#14 exporting layers 0.0s done
+#14 exporting manifest sha256:2f2b98d351d1a162547e89cb296a1dfd40e4a62ef6007a8dc2c3d3cceacd2e7d
+#14 exporting manifest sha256:2f2b98d351d1a162547e89cb296a1dfd40e4a62ef6007a8dc2c3d3cceacd2e7d done
+#14 exporting config sha256:d77d3f63e6a50873574c182b4049d0f40e9b026c875c57574247d612e41ea647 done
+#14 exporting attestation manifest sha256:655e5b55e0ff19d6f1db3c24916b637e3b193ceda1b85d2cca3dc16b2d635c01 done
+#14 exporting manifest list sha256:13ede8f2995be70e0cecae6166035eff6514a9676ca43208947eee65a15e3d6b done
+#14 naming to docker.io/library/quote-service:lab9 done
+#14 unpacking to docker.io/library/quote-service:lab9 done
+#14 DONE 0.0s

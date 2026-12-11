@@ -1,0 +1,18 @@
+$ docker run --rm --network grpcnet quote-service:lab9 quote-client --target qsrv:50057 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000 --sma 12 --rsi 21 --only batches --batch 10
+batches : получено 1000 котировок в 100 сообщениях, Protobuf 20974 байт, статус 0 (OK)
+$ docker run --rm --network grpcnet quote-service:lab9 quote-client --target qsrv:50057 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1003 --sma 12 --rsi 21 --only batches --batch 10
+batches : получено 1003 котировок в 101 сообщениях, Protobuf 21037 байт, статус 0 (OK)
+$ docker run --rm --network grpcnet quote-service:lab9 quote-client --target qsrv:50057 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 5 --sma 12 --rsi 21 --only batches --batch 10
+batches : получено 5 котировок в 1 сообщениях, Protobuf 105 байт, статус 0 (OK)
+$ docker run --rm --network grpcnet quote-service:lab9 quote-client --target qsrv:50057 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000 --sma 12 --rsi 21 --only batches --batch 0
+batches : получено 0 котировок в 0 сообщениях, Protobuf 0 байт, статус 3 (count и batch_size должны быть положительными)
+Код завершения процесса: 1
+$ docker run --rm --network grpcnet quote-service:lab9 quote-client --target qsrv:50057 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000 --sma 12 --rsi 21 --only batches --batch -2
+batches : получено 0 котировок в 0 сообщениях, Protobuf 0 байт, статус 3 (count и batch_size должны быть положительными)
+Код завершения процесса: 1
+$ docker run --rm --network grpcnet quote-service:lab9 quote-client --target qsrv:50057 --symbol ZZZZ --seed 1259 --base 10250 --step 7 --interval 500 --count 1000 --sma 12 --rsi 21 --only batches --batch 10
+batches : получено 0 котировок в 0 сообщениях, Protobuf 0 байт, статус 5 (неизвестный инструмент ZZZZ)
+Код завершения процесса: 1
+$ docker run --rm --network grpcnet quote-service:lab9 quote-client --target qsrv:50057 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 0 --sma 12 --rsi 21 --only batches --batch 10
+batches : получено 0 котировок в 0 сообщениях, Protobuf 0 байт, статус 3 (count и batch_size должны быть положительными)
+Код завершения процесса: 1

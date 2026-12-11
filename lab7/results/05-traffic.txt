@@ -1,0 +1,114 @@
+$ docker run -d --name qclient --network grpcnet --entrypoint sleep quote-service:lab9 infinity
+6e0c274f08bf6c73eb1affe9ee8762cd28f5ee380131d39cc7b1d166c8f43c61
+$ docker exec qclient quote-client --target qsrv:50057 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000 --sma 12 --rsi 21 --only unary
+unary   : GOLF count=1000 last=102.58 sma=102.6083 rsi=48.5900 (запрос 13 байт, статус 0)
+# stream
+$ docker exec qsrv sh -c 'cat /sys/class/net/eth0/statistics/tx_bytes'
+179068
+$ docker exec qclient quote-client --target qsrv:50057 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000 --sma 12 --rsi 21 --only stream
+stream  : получено 1000 котировок в 1000 сообщениях, Protobuf 18974 байт, статус 0 (OK)
+$ docker exec qsrv sh -c 'cat /sys/class/net/eth0/statistics/tx_bytes'
+279517
+Δ eth0 TX = 100449 байт
+$ docker exec qsrv sh -c 'cat /sys/class/net/eth0/statistics/tx_bytes'
+279517
+$ docker exec qclient quote-client --target qsrv:50057 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000 --sma 12 --rsi 21 --only stream
+stream  : получено 1000 котировок в 1000 сообщениях, Protobuf 18974 байт, статус 0 (OK)
+$ docker exec qsrv sh -c 'cat /sys/class/net/eth0/statistics/tx_bytes'
+380626
+Δ eth0 TX = 101109 байт
+$ docker exec qsrv sh -c 'cat /sys/class/net/eth0/statistics/tx_bytes'
+380626
+$ docker exec qclient quote-client --target qsrv:50057 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000 --sma 12 --rsi 21 --only stream
+stream  : получено 1000 котировок в 1000 сообщениях, Protobuf 18974 байт, статус 0 (OK)
+$ docker exec qsrv sh -c 'cat /sys/class/net/eth0/statistics/tx_bytes'
+481141
+Δ eth0 TX = 100515 байт
+# 1
+$ docker exec qsrv sh -c 'cat /sys/class/net/eth0/statistics/tx_bytes'
+481141
+$ docker exec qclient quote-client --target qsrv:50057 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000 --sma 12 --rsi 21 --only batches --batch 1
+batches : получено 1000 котировок в 1000 сообщениях, Protobuf 20974 байт, статус 0 (OK)
+$ docker exec qsrv sh -c 'cat /sys/class/net/eth0/statistics/tx_bytes'
+583392
+Δ eth0 TX = 102251 байт
+$ docker exec qsrv sh -c 'cat /sys/class/net/eth0/statistics/tx_bytes'
+583392
+$ docker exec qclient quote-client --target qsrv:50057 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000 --sma 12 --rsi 21 --only batches --batch 1
+batches : получено 1000 котировок в 1000 сообщениях, Protobuf 20974 байт, статус 0 (OK)
+$ docker exec qsrv sh -c 'cat /sys/class/net/eth0/statistics/tx_bytes'
+685445
+Δ eth0 TX = 102053 байт
+$ docker exec qsrv sh -c 'cat /sys/class/net/eth0/statistics/tx_bytes'
+685445
+$ docker exec qclient quote-client --target qsrv:50057 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000 --sma 12 --rsi 21 --only batches --batch 1
+batches : получено 1000 котировок в 1000 сообщениях, Protobuf 20974 байт, статус 0 (OK)
+$ docker exec qsrv sh -c 'cat /sys/class/net/eth0/statistics/tx_bytes'
+787630
+Δ eth0 TX = 102185 байт
+# 10
+$ docker exec qsrv sh -c 'cat /sys/class/net/eth0/statistics/tx_bytes'
+787630
+$ docker exec qclient quote-client --target qsrv:50057 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000 --sma 12 --rsi 21 --only batches --batch 10
+batches : получено 1000 котировок в 100 сообщениях, Protobuf 20974 байт, статус 0 (OK)
+$ docker exec qsrv sh -c 'cat /sys/class/net/eth0/statistics/tx_bytes'
+817353
+Δ eth0 TX = 29723 байт
+$ docker exec qsrv sh -c 'cat /sys/class/net/eth0/statistics/tx_bytes'
+817353
+$ docker exec qclient quote-client --target qsrv:50057 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000 --sma 12 --rsi 21 --only batches --batch 10
+batches : получено 1000 котировок в 100 сообщениях, Protobuf 20974 байт, статус 0 (OK)
+$ docker exec qsrv sh -c 'cat /sys/class/net/eth0/statistics/tx_bytes'
+846944
+Δ eth0 TX = 29591 байт
+$ docker exec qsrv sh -c 'cat /sys/class/net/eth0/statistics/tx_bytes'
+846944
+$ docker exec qclient quote-client --target qsrv:50057 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000 --sma 12 --rsi 21 --only batches --batch 10
+batches : получено 1000 котировок в 100 сообщениях, Protobuf 20974 байт, статус 0 (OK)
+$ docker exec qsrv sh -c 'cat /sys/class/net/eth0/statistics/tx_bytes'
+876667
+Δ eth0 TX = 29723 байт
+# 100
+$ docker exec qsrv sh -c 'cat /sys/class/net/eth0/statistics/tx_bytes'
+876667
+$ docker exec qclient quote-client --target qsrv:50057 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000 --sma 12 --rsi 21 --only batches --batch 100
+batches : получено 1000 котировок в 10 сообщениях, Protobuf 20974 байт, статус 0 (OK)
+$ docker exec qsrv sh -c 'cat /sys/class/net/eth0/statistics/tx_bytes'
+899190
+Δ eth0 TX = 22523 байт
+$ docker exec qsrv sh -c 'cat /sys/class/net/eth0/statistics/tx_bytes'
+899190
+$ docker exec qclient quote-client --target qsrv:50057 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000 --sma 12 --rsi 21 --only batches --batch 100
+batches : получено 1000 котировок в 10 сообщениях, Protobuf 20974 байт, статус 0 (OK)
+$ docker exec qsrv sh -c 'cat /sys/class/net/eth0/statistics/tx_bytes'
+921713
+Δ eth0 TX = 22523 байт
+$ docker exec qsrv sh -c 'cat /sys/class/net/eth0/statistics/tx_bytes'
+921713
+$ docker exec qclient quote-client --target qsrv:50057 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000 --sma 12 --rsi 21 --only batches --batch 100
+batches : получено 1000 котировок в 10 сообщениях, Protobuf 20974 байт, статус 0 (OK)
+$ docker exec qsrv sh -c 'cat /sys/class/net/eth0/statistics/tx_bytes'
+944236
+Δ eth0 TX = 22523 байт
+# 1000
+$ docker exec qsrv sh -c 'cat /sys/class/net/eth0/statistics/tx_bytes'
+944236
+$ docker exec qclient quote-client --target qsrv:50057 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000 --sma 12 --rsi 21 --only batches --batch 1000
+batches : получено 1000 котировок в 1 сообщениях, Protobuf 20974 байт, статус 0 (OK)
+$ docker exec qsrv sh -c 'cat /sys/class/net/eth0/statistics/tx_bytes'
+966171
+Δ eth0 TX = 21935 байт
+$ docker exec qsrv sh -c 'cat /sys/class/net/eth0/statistics/tx_bytes'
+966171
+$ docker exec qclient quote-client --target qsrv:50057 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000 --sma 12 --rsi 21 --only batches --batch 1000
+batches : получено 1000 котировок в 1 сообщениях, Protobuf 20974 байт, статус 0 (OK)
+$ docker exec qsrv sh -c 'cat /sys/class/net/eth0/statistics/tx_bytes'
+988106
+Δ eth0 TX = 21935 байт
+$ docker exec qsrv sh -c 'cat /sys/class/net/eth0/statistics/tx_bytes'
+988106
+$ docker exec qclient quote-client --target qsrv:50057 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000 --sma 12 --rsi 21 --only batches --batch 1000
+batches : получено 1000 котировок в 1 сообщениях, Protobuf 20974 байт, статус 0 (OK)
+$ docker exec qsrv sh -c 'cat /sys/class/net/eth0/statistics/tx_bytes'
+1010041
+Δ eth0 TX = 21935 байт

@@ -1,0 +1,23 @@
+$ docker version --format '{{.Server.Version}}'
+29.10.1
+$ docker image inspect quote-service:lab9 --format '{{.Os}}/{{.Architecture}}'
+linux/arm64
+$ docker network create grpcnet
+aeab63e8dbf311605a58c42c82cd1be9e79c6a3f82e8deb5c05411c25679f0d1
+$ docker run -d --name qsrv --network grpcnet -p 127.0.0.1:50057:50057 -e SYMBOL=GOLF -e SEED=1259 -e BASE=10250 -e STEP=7 -e INTERVAL=500 -e SMA=12 -e RSI=21 -e PORT=50057 quote-service:lab9-base
+2ab144ab0c25dfa0696f42f2acdb45a37237638b68b2304235493bc5dcf1e8fd
+$ docker run --rm --network grpcnet quote-service:lab9-base quote-client --target qsrv:50057 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000 --sma 12 --rsi 21
+unary   : GOLF count=1000 last=102.58 sma=102.6083 rsi=48.5900 (запрос 13 байт)
+stream  : получено 1000 котировок, статус 0 (OK)
+upload  : received=100 min=101.89 max=102.95 mean=102.3762 (статус 0)
+bidi    : после 12 котировок last=102.11 sma=102.2708 rsi=0.0000
+Сверка с REST: last=102.58; SMA(12)=102.6083; RSI(21)=48.5900
+$ docker rm -f qsrv
+qsrv
+$ docker run -d --name qsrv --network grpcnet -p 127.0.0.1:50057:50057 -e SYMBOL=GOLF -e SEED=1259 -e BASE=10250 -e STEP=7 -e INTERVAL=500 -e SMA=12 -e RSI=21 -e PORT=50057 quote-service:lab9
+13c1f4b463bf587413be025b4da5c8ac3d826c5bd00ead52cc02b4b6ed078e9e
+$ docker run --rm --network grpcnet quote-service:lab9 quote-client --target qsrv:50057 --symbol GOLF --seed 1259 --base 10250 --step 7 --interval 500 --count 1000 --sma 12 --rsi 21
+unary   : GOLF count=1000 last=102.58 sma=102.6083 rsi=48.5900 (запрос 13 байт, статус 0)
+stream  : получено 1000 котировок в 1000 сообщениях, Protobuf 18974 байт, статус 0 (OK)
+upload  : received=100 min=101.89 max=102.95 mean=102.3762 (статус 0)
+bidi    : после 12 котировок last=102.11 sma=102.2708 rsi=0.0000 (статус 0)

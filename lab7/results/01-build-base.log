@@ -1,0 +1,128 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 787B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/ubuntu:24.04
+#2 DONE 0.5s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 78B done
+#3 DONE 0.0s
+
+#4 [build 1/7] FROM docker.io/library/ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+#4 resolve docker.io/library/ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391 done
+#4 CACHED
+
+#5 [internal] load build context
+#5 transferring context: 783B done
+#5 DONE 0.0s
+
+#6 [build 5/7] COPY proto/ proto/
+#6 CACHED
+
+#7 [build 4/7] COPY core/ core/
+#7 CACHED
+
+#8 [build 6/7] COPY services/quote-service/ services/quote-service/
+#8 CACHED
+
+#9 [build 2/7] RUN apt-get update && apt-get install -y --no-install-recommends         build-essential cmake libgrpc++-dev libprotobuf-dev protobuf-compiler protobuf-compiler-grpc     && rm -rf /var/lib/apt/lists/*
+#9 CACHED
+
+#10 [build 3/7] WORKDIR /src
+#10 CACHED
+
+#11 [build 7/7] RUN cmake -S services/quote-service -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j
+#11 CACHED
+
+#12 [stage-1 2/3] RUN apt-get update && apt-get install -y --no-install-recommends libgrpc++1.51t64 libprotobuf32t64     && rm -rf /var/lib/apt/lists/* && useradd --system --uid 10001 app
+#12 0.194 Get:1 http://ports.ubuntu.com/ubuntu-ports noble InRelease [256 kB]
+#12 0.655 Get:2 http://ports.ubuntu.com/ubuntu-ports noble-updates InRelease [126 kB]
+#12 0.837 Get:3 http://ports.ubuntu.com/ubuntu-ports noble-backports InRelease [126 kB]
+#12 1.125 Get:4 http://ports.ubuntu.com/ubuntu-ports noble-security InRelease [126 kB]
+#12 1.624 Get:5 http://ports.ubuntu.com/ubuntu-ports noble/restricted arm64 Packages [113 kB]
+#12 1.936 Get:6 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 Packages [1776 kB]
+#12 2.276 Get:7 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 Packages [19.0 MB]
+#12 3.256 Get:8 http://ports.ubuntu.com/ubuntu-ports noble/multiverse arm64 Packages [274 kB]
+#12 3.355 Get:9 http://ports.ubuntu.com/ubuntu-ports noble-updates/restricted arm64 Packages [3768 kB]
+#12 3.729 Get:10 http://ports.ubuntu.com/ubuntu-ports noble-updates/universe arm64 Packages [2309 kB]
+#12 4.518 Get:11 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 Packages [1992 kB]
+#12 5.290 Get:12 http://ports.ubuntu.com/ubuntu-ports noble-updates/multiverse arm64 Packages [114 kB]
+#12 5.739 Get:13 http://ports.ubuntu.com/ubuntu-ports noble-backports/main arm64 Packages [49.0 kB]
+#12 5.974 Get:14 http://ports.ubuntu.com/ubuntu-ports noble-backports/universe arm64 Packages [36.3 kB]
+#12 6.063 Get:15 http://ports.ubuntu.com/ubuntu-ports noble-backports/multiverse arm64 Packages [669 B]
+#12 6.115 Get:16 http://ports.ubuntu.com/ubuntu-ports noble-security/restricted arm64 Packages [3639 kB]
+#12 6.369 Get:17 http://ports.ubuntu.com/ubuntu-ports noble-security/multiverse arm64 Packages [122 kB]
+#12 6.614 Get:18 http://ports.ubuntu.com/ubuntu-ports noble-security/universe arm64 Packages [1750 kB]
+#12 7.364 Get:19 http://ports.ubuntu.com/ubuntu-ports noble-security/main arm64 Packages [1699 kB]
+#12 8.011 Fetched 37.3 MB in 8s (4702 kB/s)
+#12 8.011 Reading package lists...
+#12 8.414 Reading package lists...
+#12 8.803 Building dependency tree...
+#12 8.904 Reading state information...
+#12 9.010 The following additional packages will be installed:
+#12 9.010   libabsl20220623t64 libcares2 libgrpc29t64 libprotoc32t64 libre2-10
+#12 9.031 The following NEW packages will be installed:
+#12 9.031   libabsl20220623t64 libcares2 libgrpc++1.51t64 libgrpc29t64 libprotobuf32t64
+#12 9.032   libprotoc32t64 libre2-10
+#12 9.271 0 upgraded, 7 newly installed, 0 to remove and 13 not upgraded.
+#12 9.271 Need to get 5215 kB of archives.
+#12 9.271 After this operation, 22.9 MB of additional disk space will be used.
+#12 9.271 Get:1 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libabsl20220623t64 arm64 20220623.1-3.1ubuntu3.2 [413 kB]
+#12 9.771 Get:2 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libcares2 arm64 1.27.0-1.0ubuntu1.1 [74.5 kB]
+#12 9.994 Get:3 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libprotobuf32t64 arm64 3.21.12-8.2ubuntu0.4 [859 kB]
+#12 10.66 Get:4 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libprotoc32t64 arm64 3.21.12-8.2ubuntu0.4 [637 kB]
+#12 11.31 Get:5 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libre2-10 arm64 20230301-3build1 [160 kB]
+#12 11.78 Get:6 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 libgrpc29t64 arm64 1.51.1-4.1build5 [2614 kB]
+#12 12.59 Get:7 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 libgrpc++1.51t64 arm64 1.51.1-4.1build5 [457 kB]
+#12 13.10 debconf: delaying package configuration, since apt-utils is not installed
+#12 13.11 Fetched 5215 kB in 4s (1305 kB/s)
+#12 13.12 Selecting previously unselected package libabsl20220623t64:arm64.
+#12 13.12 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4376 files and directories currently installed.)
+#12 13.12 Preparing to unpack .../0-libabsl20220623t64_20220623.1-3.1ubuntu3.2_arm64.deb ...
+#12 13.12 Unpacking libabsl20220623t64:arm64 (20220623.1-3.1ubuntu3.2) ...
+#12 13.14 Selecting previously unselected package libcares2:arm64.
+#12 13.14 Preparing to unpack .../1-libcares2_1.27.0-1.0ubuntu1.1_arm64.deb ...
+#12 13.14 Unpacking libcares2:arm64 (1.27.0-1.0ubuntu1.1) ...
+#12 13.15 Selecting previously unselected package libprotobuf32t64:arm64.
+#12 13.15 Preparing to unpack .../2-libprotobuf32t64_3.21.12-8.2ubuntu0.4_arm64.deb ...
+#12 13.15 Unpacking libprotobuf32t64:arm64 (3.21.12-8.2ubuntu0.4) ...
+#12 13.16 Selecting previously unselected package libprotoc32t64:arm64.
+#12 13.16 Preparing to unpack .../3-libprotoc32t64_3.21.12-8.2ubuntu0.4_arm64.deb ...
+#12 13.16 Unpacking libprotoc32t64:arm64 (3.21.12-8.2ubuntu0.4) ...
+#12 13.17 Selecting previously unselected package libre2-10:arm64.
+#12 13.17 Preparing to unpack .../4-libre2-10_20230301-3build1_arm64.deb ...
+#12 13.17 Unpacking libre2-10:arm64 (20230301-3build1) ...
+#12 13.18 Selecting previously unselected package libgrpc29t64:arm64.
+#12 13.18 Preparing to unpack .../5-libgrpc29t64_1.51.1-4.1build5_arm64.deb ...
+#12 13.18 Unpacking libgrpc29t64:arm64 (1.51.1-4.1build5) ...
+#12 13.20 Selecting previously unselected package libgrpc++1.51t64:arm64.
+#12 13.21 Preparing to unpack .../6-libgrpc++1.51t64_1.51.1-4.1build5_arm64.deb ...
+#12 13.21 Unpacking libgrpc++1.51t64:arm64 (1.51.1-4.1build5) ...
+#12 13.22 Setting up libprotobuf32t64:arm64 (3.21.12-8.2ubuntu0.4) ...
+#12 13.22 Setting up libre2-10:arm64 (20230301-3build1) ...
+#12 13.22 Setting up libcares2:arm64 (1.27.0-1.0ubuntu1.1) ...
+#12 13.22 Setting up libabsl20220623t64:arm64 (20220623.1-3.1ubuntu3.2) ...
+#12 13.22 Setting up libprotoc32t64:arm64 (3.21.12-8.2ubuntu0.4) ...
+#12 13.22 Setting up libgrpc29t64:arm64 (1.51.1-4.1build5) ...
+#12 13.22 Setting up libgrpc++1.51t64:arm64 (1.51.1-4.1build5) ...
+#12 13.22 Processing triggers for libc-bin (2.39-0ubuntu8.12) ...
+#12 13.24 useradd warning: app's uid 10001 is greater than SYS_UID_MAX 999
+#12 DONE 13.4s
+
+#13 [stage-1 3/3] COPY --from=build /src/build/quote-server /src/build/quote-client /usr/local/bin/
+#13 DONE 0.0s
+
+#14 exporting to image
+#14 exporting layers
+#14 exporting layers 0.4s done
+#14 exporting manifest sha256:67ef48642a66868bc01c5f76aeb27abf8a109dc4ba34f83a8b5cb7d1453328d1
+#14 exporting manifest sha256:67ef48642a66868bc01c5f76aeb27abf8a109dc4ba34f83a8b5cb7d1453328d1 done
+#14 exporting config sha256:dd47b16da170a3b794bb55cf4b6381b2c26c8bdeaea94907f7cfdf2f1f93a013 done
+#14 exporting attestation manifest sha256:2a234ab5f80b499a40575d4159e43693f2ad0ea7a614fb879312c92891d92bc8 done
+#14 exporting manifest list sha256:f71bc5605fca3dad5506ae0ad0394020ccf92127521736fc1dda9c2a28d71c2f done
+#14 naming to docker.io/library/quote-service:lab9-base done
+#14 unpacking to docker.io/library/quote-service:lab9-base 0.1s done
+#14 DONE 0.4s

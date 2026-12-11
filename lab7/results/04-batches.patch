@@ -1,0 +1,257 @@
+--- a/proto/quote.proto
++++ b/proto/quote.proto
+@@ -12,6 +12,8 @@
+   rpc UploadTicks (stream Quote) returns (UploadSummary);
+   // 4. Двунаправленный поток: на каждую котировку — текущие индикаторы
+   rpc LiveIndicators (stream Quote) returns (stream IndicatorReply);
++  // 5. Потоковый ответ сервера пакетами котировок
++  rpc StreamBatches (BatchRequest) returns (stream QuoteBatch);
+ }
+ 
+ message Quote {
+@@ -42,6 +44,16 @@
+   int32  delay_ms = 3;  // искусственная задержка между сообщениями
+ }
+ 
++message QuoteBatch {
++  repeated Quote quotes = 1;
++}
++
++message BatchRequest {
++  string symbol = 1;
++  int32 count = 2;
++  int32 batch_size = 3;
++}
++
+ message UploadSummary {
+   int32  received  = 1;
+   double min_price = 2;
+--- a/services/quote-service/server.cpp
++++ b/services/quote-service/server.cpp
+@@ -20,6 +20,19 @@
+ using namespace quant::v1;
+ 
+ static std::string env(const char* n, const char* d) { const char* v = std::getenv(n); return v ? v : d; }
++
++static void fill_quote(Quote* quote, const quant::Tick& tick) {
++  quote->set_symbol(tick.symbol);
++  quote->set_ts_ms(tick.ts_ms);
++  quote->set_price_cents(tick.price_cents);
++  quote->set_volume(tick.volume);
++}
++
++static Status stream_stopped(const char* method, int sent) {
++  std::printf("%s: передача остановлена после %d котировок\n", method, sent);
++  std::fflush(stdout);
++  return Status(StatusCode::CANCELLED, "поток закрыт");
++}
+ 
+ class QuoteServiceImpl final : public QuoteService::Service {
+  public:
+@@ -46,23 +59,51 @@
+ 
+   // 2. Сервер передаёт поток; ctx->IsCancelled() учитывает отмену и истечение срока
+   Status StreamTicks(ServerContext* ctx, const StreamRequest* req, grpc::ServerWriter<Quote>* w) override {
++    if (req->symbol() != symbol_) return Status(StatusCode::NOT_FOUND, "неизвестный инструмент " + req->symbol());
++    if (req->count() <= 0 || req->delay_ms() < 0)
++      return Status(StatusCode::INVALID_ARGUMENT, "count должен быть положительным, delay_ms неотрицательным");
+     quant::TickGenerator g(symbol_, seed_, base_, step_, interval_);
+     for (int i = 0; i < req->count(); ++i) {
+-      if (ctx->IsCancelled()) return Status(StatusCode::CANCELLED, "клиент отменил вызов");
+-      const auto t = g.next();
++      if (ctx->IsCancelled()) return stream_stopped("StreamTicks", i);
+       Quote q;
+-      q.set_symbol(t.symbol); q.set_ts_ms(t.ts_ms); q.set_price_cents(t.price_cents); q.set_volume(t.volume);
+-      if (!w->Write(q)) break;
+-      if (req->delay_ms() > 0) std::this_thread::sleep_for(std::chrono::milliseconds(req->delay_ms()));
++      fill_quote(&q, g.next());
++      if (!w->Write(q)) return stream_stopped("StreamTicks", i);
++      if (i + 1 == req->count()) break;
++      for (int remaining = req->delay_ms(); remaining > 0;) {
++        if (ctx->IsCancelled()) return stream_stopped("StreamTicks", i + 1);
++        const int pause = std::min(remaining, 20);
++        std::this_thread::sleep_for(std::chrono::milliseconds(pause));
++        remaining -= pause;
++      }
++    }
++    return Status::OK;
++  }
++
++  Status StreamBatches(ServerContext* ctx, const BatchRequest* req, grpc::ServerWriter<QuoteBatch>* writer) override {
++    if (req->symbol() != symbol_) return Status(StatusCode::NOT_FOUND, "неизвестный инструмент " + req->symbol());
++    if (req->count() <= 0 || req->batch_size() <= 0)
++      return Status(StatusCode::INVALID_ARGUMENT, "count и batch_size должны быть положительными");
++    quant::TickGenerator generator(symbol_, seed_, base_, step_, interval_);
++    QuoteBatch batch;
++    int sent = 0;
++    for (int i = 0; i < req->count(); ++i) {
++      if (ctx->IsCancelled()) return stream_stopped("StreamBatches", sent);
++      fill_quote(batch.add_quotes(), generator.next());
++      if (batch.quotes_size() == req->batch_size() || i + 1 == req->count()) {
++        if (!writer->Write(batch)) return stream_stopped("StreamBatches", sent);
++        sent += batch.quotes_size();
++        batch.Clear();
++      }
+     }
+     return Status::OK;
+   }
+ 
+   // 3. Клиент передаёт поток; сервер отвечает одной сводкой
+-  Status UploadTicks(ServerContext*, grpc::ServerReader<Quote>* r, UploadSummary* s) override {
++  Status UploadTicks(ServerContext* ctx, grpc::ServerReader<Quote>* r, UploadSummary* s) override {
+     Quote q;
+     std::vector<double> p;
+     while (r->Read(&q)) p.push_back(q.price_cents() / 100.0);
++    if (ctx->IsCancelled()) return Status(StatusCode::CANCELLED, "поток закрыт");
+     if (p.empty()) return Status(StatusCode::INVALID_ARGUMENT, "пустой поток");
+     s->set_received(static_cast<int>(p.size()));
+     s->set_min_price(*std::min_element(p.begin(), p.end()));
+@@ -72,7 +113,7 @@
+   }
+ 
+   // 4. Двунаправленный поток
+-  Status LiveIndicators(ServerContext*, grpc::ServerReaderWriter<IndicatorReply, Quote>* s) override {
++  Status LiveIndicators(ServerContext* ctx, grpc::ServerReaderWriter<IndicatorReply, Quote>* s) override {
+     Quote q;
+     std::vector<double> p;
+     const int n_sma = std::stoi(env("SMA", "6")), n_rsi = std::stoi(env("RSI", "9"));
+@@ -82,8 +123,9 @@
+       r.set_symbol(q.symbol()); r.set_count(static_cast<int>(p.size())); r.set_last(p.back());
+       if (static_cast<int>(p.size()) >= n_sma) r.set_sma(quant::sma(p, n_sma).back());
+       if (static_cast<int>(p.size()) > n_rsi) r.set_rsi(quant::rsi(p, n_rsi));
+-      s->Write(r);
++      if (!s->Write(r)) return Status(StatusCode::CANCELLED, "поток закрыт");
+     }
++    if (ctx->IsCancelled()) return Status(StatusCode::CANCELLED, "поток закрыт");
+     return Status::OK;
+   }
+ 
+@@ -100,6 +142,7 @@
+   builder.AddListeningPort(addr, grpc::InsecureServerCredentials());
+   builder.RegisterService(&service);
+   std::unique_ptr<grpc::Server> server(builder.BuildAndStart());
++  if (!server) return 1;
+   std::printf("quote-server слушает %s\n", addr.c_str());
+   std::fflush(stdout);
+   server->Wait();
+--- a/services/quote-service/client.cpp
++++ b/services/quote-service/client.cpp
+@@ -13,9 +13,9 @@
+ 
+ int main(int argc, char** argv) {
+   std::string target = "localhost:50051", symbol = "ALFA";
+-  int count = 1000, sma = 6, rsi = 9, deadline_ms = 2000, delay_ms = 0;
++  int count = 1000, sma = 6, rsi = 9, deadline_ms = 2000, delay_ms = 0, batch_size = 10;
+   long long seed = 1037, base = 5750, step = 10, interval = 500;  // параметры генератора варианта
+-  std::string only = "all";  // какой вызов выполнять: unary, stream, upload, bidi, all
++  std::string only = "all";  // all выполняет четыре исходных вызова, batches запускается отдельно
+   for (int i = 1; i + 1 < argc; i += 2) {
+     const std::string k = argv[i], v = argv[i + 1];
+     if (k == "--target") target = v;
+@@ -30,6 +30,12 @@
+     else if (k == "--step") step = std::stoll(v);
+     else if (k == "--interval") interval = std::stoll(v);
+     else if (k == "--only") only = v;
++    else if (k == "--batch") batch_size = std::stoi(v);
++  }
++  if (only != "all" && only != "unary" && only != "stream" && only != "upload" &&
++      only != "bidi" && only != "batches") {
++    std::fprintf(stderr, "неизвестный режим: %s\n", only.c_str());
++    return 2;
+   }
+   auto channel = grpc::CreateChannel(target, grpc::InsecureChannelCredentials());
+   auto stub = QuoteService::NewStub(channel);
+@@ -44,7 +50,7 @@
+     IndicatorReply rep;
+     const grpc::Status st = stub->GetIndicators(&ctx, req, &rep);
+     if (!st.ok()) { std::printf("GetIndicators: код %d, %s\n", st.error_code(), st.error_message().c_str()); return 1; }
+-    std::printf("unary   : %s count=%d last=%.2f sma=%.4f rsi=%.4f (запрос %zu байт)\n", rep.symbol().c_str(),
++    std::printf("unary   : %s count=%d last=%.2f sma=%.4f rsi=%.4f (запрос %zu байт, статус 0)\n", rep.symbol().c_str(),
+                 rep.count(), rep.last(), rep.sma(), rep.rsi(), req.ByteSizeLong());
+   }
+   if (want("stream")) {  // 2. Поток от сервера со сроком ожидания
+@@ -55,40 +61,76 @@
+     auto reader = stub->StreamTicks(&ctx, req);
+     Quote q;
+     int n = 0;
+-    while (reader->Read(&q)) ++n;
++    std::size_t bytes = 0;
++    while (reader->Read(&q)) {
++      ++n;
++      bytes += q.ByteSizeLong();
++    }
+     const grpc::Status st = reader->Finish();
+-    std::printf("stream  : получено %d котировок, статус %d%s\n", n, st.error_code(),
+-                st.ok() ? " (OK)" : (" (" + st.error_message() + ")").c_str());
++    std::printf("stream  : получено %d котировок в %d сообщениях, Protobuf %zu байт, статус %d (%s)\n",
++                n, n, bytes, st.error_code(), st.ok() ? "OK" : st.error_message().c_str());
++    if (!st.ok()) return 1;
++  }
++  if (only == "batches") {  // 5. Пакеты от сервера
++    grpc::ClientContext ctx;
++    ctx.set_deadline(system_clock::now() + milliseconds(deadline_ms));
++    BatchRequest req;
++    req.set_symbol(symbol);
++    req.set_count(count);
++    req.set_batch_size(batch_size);
++    auto reader = stub->StreamBatches(&ctx, req);
++    QuoteBatch batch;
++    int quotes = 0, messages = 0;
++    std::size_t bytes = 0;
++    while (reader->Read(&batch)) {
++      quotes += batch.quotes_size();
++      ++messages;
++      bytes += batch.ByteSizeLong();
++    }
++    const grpc::Status status = reader->Finish();
++    std::printf("batches : получено %d котировок в %d сообщениях, Protobuf %zu байт, статус %d (%s)\n",
++                quotes, messages, bytes, status.error_code(), status.ok() ? "OK" : status.error_message().c_str());
++    if (!status.ok()) return 1;
+   }
+   if (want("upload")) {  // 3. Поток от клиента
+     grpc::ClientContext ctx;
++    ctx.set_deadline(system_clock::now() + milliseconds(deadline_ms));
+     UploadSummary sum;
+     auto writer = stub->UploadTicks(&ctx, &sum);
+     quant::TickGenerator g(symbol, static_cast<unsigned long long>(seed), base, step, interval);
+     for (int i = 0; i < 100; ++i) {
+       const auto t = g.next();
+       Quote q; q.set_symbol(t.symbol); q.set_ts_ms(t.ts_ms); q.set_price_cents(t.price_cents); q.set_volume(t.volume);
+-      writer->Write(q);
++      if (!writer->Write(q)) break;
+     }
+     writer->WritesDone();
+     const grpc::Status st = writer->Finish();
++    if (!st.ok()) {
++      std::printf("UploadTicks: код %d, %s\n", st.error_code(), st.error_message().c_str());
++      return 1;
++    }
+     std::printf("upload  : received=%d min=%.2f max=%.2f mean=%.4f (статус %d)\n", sum.received(), sum.min_price(),
+                 sum.max_price(), sum.mean_price(), st.error_code());
+   }
+   if (want("bidi")) {  // 4. Двунаправленный поток
+     grpc::ClientContext ctx;
++    ctx.set_deadline(system_clock::now() + milliseconds(deadline_ms));
+     auto stream = stub->LiveIndicators(&ctx);
+     quant::TickGenerator g(symbol, static_cast<unsigned long long>(seed), base, step, interval);
+     IndicatorReply r;
+     for (int i = 0; i < 12; ++i) {
+       const auto t = g.next();
+       Quote q; q.set_symbol(t.symbol); q.set_price_cents(t.price_cents);
+-      stream->Write(q);
+-      stream->Read(&r);
++      if (!stream->Write(q) || !stream->Read(&r)) break;
+     }
+     stream->WritesDone();
+-    stream->Finish();
+-    std::printf("bidi    : после %d котировок last=%.2f sma=%.4f rsi=%.4f\n", r.count(), r.last(), r.sma(), r.rsi());
++    const grpc::Status st = stream->Finish();
++    if (!st.ok()) {
++      std::printf("LiveIndicators: код %d, %s\n", st.error_code(), st.error_message().c_str());
++      return 1;
++    }
++    std::printf("bidi    : после %d котировок last=%.2f sma=%.4f rsi=%.4f (статус %d)\n",
++                r.count(), r.last(), r.sma(), r.rsi(), st.error_code());
+   }
+   return 0;
+ }
