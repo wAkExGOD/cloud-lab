@@ -1,0 +1,259 @@
+--- a/services/indicators-api/main.cpp
++++ b/services/indicators-api/main.cpp
+@@ -2,9 +2,12 @@
+ // Конфигурация — через переменные окружения (принцип «двенадцати факторов»).
+ #include <httplib.h>
+ 
+-#include <chrono>
++#include <algorithm>
++#include <charconv>
++#include <cmath>
+ #include <cstdio>
+ #include <cstdlib>
++#include <limits>
+ #include <nlohmann/json.hpp>
+ #include <string>
+ #include <vector>
+@@ -36,6 +39,24 @@
+               {"max_drawdown", quant::max_drawdown(p)}};
+ }
+ 
++static bool query_integer(const httplib::Request& req, const char* name, int& value) {
++  if (!req.has_param(name)) return true;
++  const std::string text = req.get_param_value(name);
++  const char* end = text.data() + text.size();
++  const auto parsed = std::from_chars(text.data(), end, value);
++  return parsed.ec == std::errc{} && parsed.ptr == end;
++}
++
++static bool body_window(const json& body, const char* name, std::size_t& window) {
++  const auto field = body.find(name);
++  if (field == body.end()) return true;
++  if (!field->is_number_integer()) return false;
++  const double value = field->get<double>();
++  if (value < 1 || value > std::numeric_limits<int>::max()) return false;
++  window = static_cast<std::size_t>(value);
++  return true;
++}
++
+ int main() {
+   const int port = std::stoi(env("PORT", "8080"));
+   const std::string symbol = env("SYMBOL", "ALFA");
+@@ -46,6 +67,10 @@
+   const std::string instance = env("HOSTNAME", "local");
+ 
+   httplib::Server svr;
++  svr.set_error_handler([](const httplib::Request&, httplib::Response& res) {
++    if (!res.body.empty()) return;
++    fail(res, res.status, res.status == 404 ? "ресурс не найден" : "ошибка обработки HTTP-запроса");
++  });
+ 
+   // Журнал запросов: метод, путь, код ответа
+   svr.set_logger([](const httplib::Request& req, const httplib::Response& res) {
+@@ -64,42 +89,75 @@
+     json body;
+     try {
+       body = json::parse(req.body);
+-    } catch (const json::parse_error&) {
++    } catch (const json::exception&) {
+       return fail(res, 400, "тело запроса не является корректным JSON");
+     }
+     if (!body.contains("prices") || !body["prices"].is_array())
+       return fail(res, 400, "поле prices обязательно и должно быть массивом");
+     std::vector<double> p;
++    p.reserve(body["prices"].size());
+     for (const auto& x : body["prices"]) {
+-      if (!x.is_number() || x.get<double>() <= 0) return fail(res, 400, "цены должны быть положительными числами");
+-      p.push_back(x.get<double>());
++      if (!x.is_number()) return fail(res, 400, "цены должны быть положительными числами");
++      const double price = x.get<double>();
++      if (!std::isfinite(price) || price <= 0) return fail(res, 400, "цены должны быть положительными числами");
++      p.push_back(price);
+     }
+-    const auto n_sma = body.value("sma", 5), n_ema = body.value("ema", 10), n_rsi = body.value("rsi", 14);
+-    if (n_sma < 1 || n_ema < 1 || n_rsi < 1) return fail(res, 400, "окна должны быть положительными");
+-    const std::size_t need = static_cast<std::size_t>(std::max({n_sma, n_ema, n_rsi + 1}));
++    std::size_t n_sma = 5, n_ema = 10, n_rsi = 14;
++    if (!body_window(body, "sma", n_sma) || !body_window(body, "ema", n_ema) || !body_window(body, "rsi", n_rsi))
++      return fail(res, 400, "окна должны быть целыми числами в диапазоне 1..2147483647");
++    const std::size_t need = std::max({n_sma, n_ema, n_rsi + 1, std::size_t{3}});
+     if (p.size() < need) return fail(res, 422, "ряд короче наибольшего окна: нужно не менее " + std::to_string(need));
+     res.set_content(compute(p, n_sma, n_ema, n_rsi).dump(), "application/json");
+   });
+ 
+-  // 3. Расчёт по ряду инструмента варианта: GET /v1/series/ALFA?count=1000&sma=6&ema=11&rsi=9
+-  svr.Get(R"(/v1/series/([A-Z]+))", [&](const httplib::Request& req, httplib::Response& res) {
+-    if (req.matches[1] != symbol) return fail(res, 404, "инструмент не найден: " + std::string(req.matches[1]));
+-    auto num = [&](const char* k, long def) {
+-      return req.has_param(k) ? std::stol(req.get_param_value(k)) : def;
+-    };
+-    const long count = num("count", 1000);
+-    if (count < 30 || count > 100000) return fail(res, 400, "count должен быть в диапазоне 30..100000");
++  // Общая проверка инструмента и размера ряда для двух ресурсов.
++  auto series_count = [&](const httplib::Request& req, httplib::Response& res) {
++    if (req.matches[1] != symbol) {
++      fail(res, 404, "инструмент не найден: " + std::string(req.matches[1]));
++      return 0;
++    }
++    int count = 1000;
++    if (!query_integer(req, "count", count) || count < 30 || count > 100000) {
++      fail(res, 400, "count должен быть целым числом в диапазоне 30..100000");
++      return 0;
++    }
++    return count;
++  };
++  auto make_prices = [&](int count) {
+     quant::TickGenerator gen(symbol, seed, base, step, interval);
+     std::vector<double> p;
+-    for (long i = 0; i < count; ++i) p.push_back(static_cast<double>(gen.next().price_cents) / 100.0);
+-    json out = compute(p, static_cast<std::size_t>(num("sma", 5)), static_cast<std::size_t>(num("ema", 10)),
+-                       static_cast<std::size_t>(num("rsi", 14)));
++    p.reserve(count);
++    for (int i = 0; i < count; ++i) p.push_back(static_cast<double>(gen.next().price_cents) / 100.0);
++    return p;
++  };
++
++  svr.Get(R"(/v1/series/([A-Z]+))", [&](const httplib::Request& req, httplib::Response& res) {
++    const int count = series_count(req, res);
++    if (count == 0) return;
++    int n_sma = 5, n_ema = 10, n_rsi = 14;
++    if (!query_integer(req, "sma", n_sma) || !query_integer(req, "ema", n_ema) || !query_integer(req, "rsi", n_rsi)
++        || std::min({n_sma, n_ema, n_rsi}) < 1)
++      return fail(res, 400, "окна должны быть целыми числами в диапазоне 1..2147483647");
++    if (n_sma > count || n_ema > count || n_rsi >= count)
++      return fail(res, 400, "для sma и ema нужно не более count, для rsi — меньше count");
++    json out = compute(make_prices(count), n_sma, n_ema, n_rsi);
+     out["symbol"] = symbol;
++    res.set_content(out.dump(), "application/json");
++  });
++
++  svr.Get(R"(/v1/series/([A-Z]+)/returns)", [&](const httplib::Request& req, httplib::Response& res) {
++    const int count = series_count(req, res);
++    if (count == 0) return;
++    const auto returns = quant::log_returns(make_prices(count));
++    const auto [low, high] = std::minmax_element(returns.begin(), returns.end());
++    const auto positive = std::count_if(returns.begin(), returns.end(), [](double value) { return value > 0; });
++    const json out{{"symbol", symbol}, {"count", count},
++                   {"mean", quant::mean(returns)}, {"stddev", quant::stddev(returns)},
++                   {"min", *low}, {"max", *high}, {"positive", positive}};
+     res.set_content(out.dump(), "application/json");
+   });
+ 
+   std::printf("indicators-api: инструмент %s, порт %d\n", symbol.c_str(), port);
+   std::fflush(stdout);
+-  svr.listen("0.0.0.0", port);
+-  return 0;
++  return svr.listen("0.0.0.0", port) ? 0 : 1;
+ }
+--- a/services/indicators-api/openapi.yaml
++++ b/services/indicators-api/openapi.yaml
+@@ -4,6 +4,8 @@
+   description: Расчёт технических индикаторов по ряду цен. Учебный сервис курса.
+   version: "1.0.0"
+ servers:
++  - url: http://localhost:8007
++    description: опубликованный порт варианта 7
+   - url: http://localhost:8080
+     description: локальный запуск в контейнере
+ paths:
+@@ -36,12 +38,11 @@
+               properties:
+                 prices:
+                   type: array
+-                  minItems: 2
+                   items: { type: number, minimum: 0, exclusiveMinimum: true }
+-                  description: ряд положительных цен
+-                sma: { type: integer, minimum: 1, default: 5 }
+-                ema: { type: integer, minimum: 1, default: 10 }
+-                rsi: { type: integer, minimum: 1, default: 14 }
++                  description: Ряд положительных цен. Для вычислений требуется не менее max(3, sma, ema, rsi + 1) цен.
++                sma: { type: integer, minimum: 1, maximum: 2147483647, default: 5 }
++                ema: { type: integer, minimum: 1, maximum: 2147483647, default: 10 }
++                rsi: { type: integer, minimum: 1, maximum: 2147483647, default: 14 }
+       responses:
+         "200":
+           description: индикаторы рассчитаны
+@@ -54,7 +55,7 @@
+             application/json:
+               schema: { $ref: "#/components/schemas/Error" }
+         "422":
+-          description: ряд короче наибольшего окна
++          description: недостаточно цен для заданных окон и выборочной волатильности
+           content:
+             application/json:
+               schema: { $ref: "#/components/schemas/Error" }
+@@ -72,13 +73,16 @@
+           schema: { type: integer, minimum: 30, maximum: 100000, default: 1000 }
+         - name: sma
+           in: query
+-          schema: { type: integer, minimum: 1, default: 5 }
++          description: Окно не больше count.
++          schema: { type: integer, minimum: 1, maximum: 2147483647, default: 5 }
+         - name: ema
+           in: query
+-          schema: { type: integer, minimum: 1, default: 10 }
++          description: Окно не больше count.
++          schema: { type: integer, minimum: 1, maximum: 2147483647, default: 10 }
+         - name: rsi
+           in: query
+-          schema: { type: integer, minimum: 1, default: 14 }
++          description: Период строго меньше count.
++          schema: { type: integer, minimum: 1, maximum: 2147483647, default: 14 }
+       responses:
+         "200":
+           description: индикаторы рассчитаны
+@@ -87,6 +91,36 @@
+               schema: { $ref: "#/components/schemas/Indicators" }
+         "400":
+           description: параметр вне допустимого диапазона
++          content:
++            application/json:
++              schema: { $ref: "#/components/schemas/Error" }
++        "404":
++          description: инструмент не найден
++          content:
++            application/json:
++              schema: { $ref: "#/components/schemas/Error" }
++  /v1/series/{symbol}/returns:
++    get:
++      summary: Статистика логарифмических доходностей инструмента
++      description: Для count цен вычисляются count - 1 логарифмических доходностей.
++      parameters:
++        - name: symbol
++          in: path
++          required: true
++          schema: { type: string, pattern: "^[A-Z]+$" }
++          description: название инструмента варианта
++        - name: count
++          in: query
++          schema: { type: integer, minimum: 30, maximum: 100000, default: 1000 }
++          description: число исходных цен
++      responses:
++        "200":
++          description: статистика рассчитана
++          content:
++            application/json:
++              schema: { $ref: "#/components/schemas/Returns" }
++        "400":
++          description: недопустимое значение count
+           content:
+             application/json:
+               schema: { $ref: "#/components/schemas/Error" }
+@@ -118,6 +152,17 @@
+             value: { type: number }
+         volatility: { type: number }
+         max_drawdown: { type: number }
++    Returns:
++      type: object
++      required: [symbol, count, mean, stddev, min, max, positive]
++      properties:
++        symbol: { type: string, pattern: "^[A-Z]+$" }
++        count: { type: integer, minimum: 30, maximum: 100000 }
++        mean: { type: number }
++        stddev: { type: number, minimum: 0, description: выборочное стандартное отклонение }
++        min: { type: number }
++        max: { type: number }
++        positive: { type: integer, minimum: 0, maximum: 99999 }
+     Error:
+       type: object
+       required: [error, status]

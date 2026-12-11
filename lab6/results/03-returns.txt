@@ -1,0 +1,61 @@
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' 'http://127.0.0.1:8007/v1/series/GOLF/returns?count=1000'
+{"count":1000,"max":0.0006867795217207027,"mean":1.1716751251871157e-06,"min":-0.0006865101039495936,"positive":474,"stddev":0.0004243626932253888,"symbol":"GOLF"}
+HTTP 200
+stddev == volatility: True (0.0004243626932253888)
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' 'http://127.0.0.1:8007/v1/series/GOLF/returns?count=29'
+{"error":"count должен быть целым числом в диапазоне 30..100000","status":400}
+HTTP 400
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' 'http://127.0.0.1:8007/v1/series/GOLF/returns?count=30'
+{"count":30,"max":0.0005885815355322104,"mean":-0.00017206832726179307,"min":-0.0006865101039495936,"positive":10,"stddev":0.0003871294579827317,"symbol":"GOLF"}
+HTTP 200
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' 'http://127.0.0.1:8007/v1/series/GOLF/returns?count=100000'
+{"count":100000,"max":0.001078831883937585,"mean":-4.491076280141789e-06,"min":-0.00107983041730596,"positive":46414,"stddev":0.0005148544667274242,"symbol":"GOLF"}
+HTTP 200
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' 'http://127.0.0.1:8007/v1/series/GOLF/returns?count=100001'
+{"error":"count должен быть целым числом в диапазоне 30..100000","status":400}
+HTTP 400
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' 'http://127.0.0.1:8007/v1/series/GOLF/returns?count=1000oops'
+{"error":"count должен быть целым числом в диапазоне 30..100000","status":400}
+HTTP 400
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' 'http://127.0.0.1:8007/v1/series/GOLF/returns?count=999999999999999999999'
+{"error":"count должен быть целым числом в диапазоне 30..100000","status":400}
+HTTP 400
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' 'http://127.0.0.1:8007/v1/series/GOLF/returns?count='
+{"error":"count должен быть целым числом в диапазоне 30..100000","status":400}
+HTTP 400
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' 'http://127.0.0.1:8007/v1/series/ZZZZ/returns?count=1000'
+{"error":"инструмент не найден: ZZZZ","status":404}
+HTTP 404
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' 'http://127.0.0.1:8007/v1/series/GOLF?count=30&rsi=30'
+{"error":"для sma и ema нужно не более count, для rsi — меньше count","status":400}
+HTTP 400
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' -H 'Content-Type: application/json' -d '{"prices":[10,11,12],"sma":"2"}' http://127.0.0.1:8007/v1/indicators
+{"error":"окна должны быть целыми числами в диапазоне 1..2147483647","status":400}
+HTTP 400
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' -H 'Content-Type: application/json' -d '{"prices":[10,11],"sma":1,"ema":1,"rsi":1}' http://127.0.0.1:8007/v1/indicators
+{"error":"ряд короче наибольшего окна: нужно не менее 3","status":422}
+HTTP 422

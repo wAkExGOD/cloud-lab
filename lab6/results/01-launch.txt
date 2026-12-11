@@ -1,0 +1,38 @@
+$ docker version --format '{{.Server.Version}}'
+29.10.1
+$ docker image inspect indicators-api:lab8 --format '{{.Os}}/{{.Architecture}}'
+linux/arm64
+$ docker run -d --name indicators-lab8-base -p 127.0.0.1:8007:8080 -e SYMBOL=GOLF -e SEED=1259 -e BASE=10250 -e STEP=7 -e INTERVAL=500 indicators-api:lab8-base
+993604e29f63a48e5fc4bcff6e6ccb8d0b32568769a5487ba065ee2e578507bd
+$ docker inspect --format '{{.State.Health.Status}}' indicators-lab8-base
+healthy
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' http://127.0.0.1:8007/health
+{"instance":"993604e29f63","service":"indicators-api","status":"ok"}
+HTTP 200
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' 'http://127.0.0.1:8007/v1/series/GOLF?count=1000&sma=12&ema=16&rsi=21'
+{"count":1000,"ema":{"value":102.59318750669804,"window":16},"last":102.58,"max_drawdown":0.015489705599384255,"rsi":{"period":21,"value":48.5899879247792},"sma":{"value":102.60833333333346,"window":12},"symbol":"GOLF","volatility":0.0004243626932253888}
+HTTP 200
+$ docker inspect --format '{{.Id}}' indicators-lab8-base
+993604e29f63a48e5fc4bcff6e6ccb8d0b32568769a5487ba065ee2e578507bd
+$ docker rm -f indicators-lab8-base
+indicators-lab8-base
+$ docker run -d --name indicators-lab8-var07 -p 127.0.0.1:8007:8080 -e SYMBOL=GOLF -e SEED=1259 -e BASE=10250 -e STEP=7 -e INTERVAL=500 indicators-api:lab8
+39cafa6543d87be641c535a924e583e63a37c0cbe2e9c38d4bebccdfa501fab2
+$ docker run -d --name indicators-lab8-port9090 -p 127.0.0.1::9090 -e SYMBOL=GOLF -e SEED=1259 -e BASE=10250 -e STEP=7 -e INTERVAL=500 -e PORT=9090 indicators-api:lab8
+275c87c25e6dea54d7c8b2fa7cd163bde5bdc1238be1b11f70ea654a18c641d3
+$ docker inspect --format '{{.State.Health.Status}}' indicators-lab8-var07
+healthy
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' http://127.0.0.1:8007/health
+{"instance":"39cafa6543d8","service":"indicators-api","status":"ok"}
+HTTP 200
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' 'http://127.0.0.1:8007/v1/series/GOLF?count=1000&sma=12&ema=16&rsi=21'
+{"count":1000,"ema":{"value":102.59318750669804,"window":16},"last":102.58,"max_drawdown":0.015489705599384255,"rsi":{"period":21,"value":48.5899879247792},"sma":{"value":102.60833333333346,"window":12},"symbol":"GOLF","volatility":0.0004243626932253888}
+HTTP 200

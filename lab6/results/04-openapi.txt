@@ -1,0 +1,2 @@
+$ openapi-spec-validator lab6/files/quantflow/services/indicators-api/openapi.yaml
+lab6/files/quantflow/services/indicators-api/openapi.yaml: OK

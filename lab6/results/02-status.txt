@@ -1,0 +1,40 @@
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' -H 'Content-Type: application/json' -d '{"prices":[100,102,101,103,103,105,104,101,100,105,104,103,107,108,109,111,113,112,111,109,110,113,114],"sma":12,"ema":16,"rsi":21}' http://127.0.0.1:8007/v1/indicators
+{"count":23,"ema":{"value":108.61862545886576,"window":16},"last":114.0,"max_drawdown":0.047619047619047616,"rsi":{"period":21,"value":68.46254927726676},"sma":{"value":110.0,"window":12},"volatility":0.019177828623335436}
+HTTP 200
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' -H 'Content-Type: application/json' -d '{oops' http://127.0.0.1:8007/v1/indicators
+{"error":"тело запроса не является корректным JSON","status":400}
+HTTP 400
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' -H 'Content-Type: application/json' -d '{"sma":12}' http://127.0.0.1:8007/v1/indicators
+{"error":"поле prices обязательно и должно быть массивом","status":400}
+HTTP 400
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' -H 'Content-Type: application/json' -d '{"prices":[100,-1,102]}' http://127.0.0.1:8007/v1/indicators
+{"error":"цены должны быть положительными числами","status":400}
+HTTP 400
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' 'http://127.0.0.1:8007/v1/series/GOLF?count=5'
+{"error":"count должен быть целым числом в диапазоне 30..100000","status":400}
+HTTP 400
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' http://127.0.0.1:8007/v1/series/ZZZZ
+{"error":"инструмент не найден: ZZZZ","status":404}
+HTTP 404
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' http://127.0.0.1:8007/v1/unknown
+{"error":"ресурс не найден","status":404}
+HTTP 404
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' -H 'Content-Type: application/json' -d '{"prices":[10,11,12],"sma":12,"ema":16,"rsi":21}' http://127.0.0.1:8007/v1/indicators
+{"error":"ряд короче наибольшего окна: нужно не менее 22","status":422}
+HTTP 422

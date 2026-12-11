@@ -1,0 +1,18 @@
+$ docker port indicators-lab8-port9090 9090/tcp
+127.0.0.1:64037
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' http://127.0.0.1:64037/health
+{"instance":"275c87c25e6d","service":"indicators-api","status":"ok"}
+HTTP 200
+$ sleep 48.826
+$ docker inspect --format '{{.State.Health.Status}}' indicators-lab8-port9090
+unhealthy
+$ docker inspect --format '{{json .State.Health}}' indicators-lab8-port9090
+{"Status":"unhealthy","FailingStreak":6,"Log":[{"Start":"2026-12-11T14:39:39.108302463Z","End":"2026-12-11T14:39:39.129259046Z","ExitCode":1,"Output":"curl: (7) Failed to connect to 127.0.0.1 port 8080 after 0 ms: Couldn't connect to server\n"},{"Start":"2026-12-11T14:39:49.129674509Z","End":"2026-12-11T14:39:49.149394718Z","ExitCode":1,"Output":"curl: (7) Failed to connect to 127.0.0.1 port 8080 after 0 ms: Couldn't connect to server\n"},{"Start":"2026-12-11T14:39:59.149809083Z","End":"2026-12-11T14:39:59.168257Z","ExitCode":1,"Output":"curl: (7) Failed to connect to 127.0.0.1 port 8080 after 0 ms: Couldn't connect to server\n"},{"Start":"2026-12-11T14:40:09.16898088Z","End":"2026-12-11T14:40:09.19152963Z","ExitCode":1,"Output":"curl: (7) Failed to connect to 127.0.0.1 port 8080 after 0 ms: Couldn't connect to server\n"},{"Start":"2026-12-11T14:40:19.192099968Z","End":"2026-12-11T14:40:19.21384401Z","ExitCode":1,"Output":"curl: (7) Failed to connect to 127.0.0.1 port 8080 after 0 ms: Couldn't connect to server\n"}]}
+$ docker inspect --format '{{json .Config.Healthcheck.Test}}' indicators-lab8-port9090
+["CMD-SHELL","curl -fsS http://127.0.0.1:8080/health || exit 1"]
+$ docker logs indicators-lab8-port9090
+indicators-api: инструмент GOLF, порт 9090
+GET /health -> 200
+GET /health -> 200

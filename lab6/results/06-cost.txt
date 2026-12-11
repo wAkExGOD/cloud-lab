@@ -1,0 +1,19 @@
+Measured mean at count=1000: 0.864900 ms
+           memory_mib: 512.000000
+            billed_ms: 1.000000
+              fargate: 36.040100
+                  alb: 22.265000
+                fixed: 58.305100
+              compute: 0.004167
+           serverless: 0.604167
+  break_even_requests: 48252495.886172
+
+           memory_mib: 128.000000
+            billed_ms: 1.000000
+              fargate: 36.040100
+                  alb: 22.265000
+                fixed: 58.305100
+              compute: 0.001042
+           serverless: 0.601042
+  break_even_requests: 48503375.915066
+

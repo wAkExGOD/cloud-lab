@@ -1,0 +1,13 @@
+$ docker logs --tail 12 indicators-lab8-var07
+GET /v1/series/GOLF -> 200
+GET /v1/series/GOLF -> 200
+GET /v1/series/GOLF -> 200
+GET /v1/series/GOLF -> 200
+GET /v1/series/GOLF -> 200
+GET /v1/series/GOLF -> 200
+GET /v1/series/GOLF -> 200
+GET /health -> 200
+GET /health -> 200
+GET /health -> 200
+GET /health -> 200
+GET /health -> 200

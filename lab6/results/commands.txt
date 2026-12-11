@@ -1,0 +1,99 @@
+# Фактически выполненные команды из корня репозитория.
+$ docker build --progress plain -t indicators-api:lab8-base -f /tmp/quantflow-lab8/baseline/services/indicators-api/Dockerfile /tmp/quantflow-lab8/baseline
+$ docker build --progress plain -t indicators-api:lab8 -f lab6/files/quantflow/services/indicators-api/Dockerfile lab6/files/quantflow
+$ openapi-spec-validator lab6/files/quantflow/services/indicators-api/openapi.yaml
+$ docker version --format '{{.Server.Version}}'
+$ docker image inspect indicators-api:lab8 --format '{{.Os}}/{{.Architecture}}'
+$ docker run -d --name indicators-lab8-base -p 127.0.0.1:8007:8080 -e SYMBOL=GOLF -e SEED=1259 -e BASE=10250 -e STEP=7 -e INTERVAL=500 indicators-api:lab8-base
+$ docker inspect --format '{{.State.Health.Status}}' indicators-lab8-base
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' http://127.0.0.1:8007/health
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' 'http://127.0.0.1:8007/v1/series/GOLF?count=1000&sma=12&ema=16&rsi=21'
+$ docker inspect --format '{{.Id}}' indicators-lab8-base
+$ docker rm -f indicators-lab8-base
+$ docker run -d --name indicators-lab8-var07 -p 127.0.0.1:8007:8080 -e SYMBOL=GOLF -e SEED=1259 -e BASE=10250 -e STEP=7 -e INTERVAL=500 indicators-api:lab8
+$ docker run -d --name indicators-lab8-port9090 -p 127.0.0.1::9090 -e SYMBOL=GOLF -e SEED=1259 -e BASE=10250 -e STEP=7 -e INTERVAL=500 -e PORT=9090 indicators-api:lab8
+$ docker inspect --format '{{.State.Health.Status}}' indicators-lab8-var07
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' http://127.0.0.1:8007/health
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' 'http://127.0.0.1:8007/v1/series/GOLF?count=1000&sma=12&ema=16&rsi=21'
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' -H 'Content-Type: application/json' -d '{"prices":[100,102,101,103,103,105,104,101,100,105,104,103,107,108,109,111,113,112,111,109,110,113,114],"sma":12,"ema":16,"rsi":21}' http://127.0.0.1:8007/v1/indicators
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' -H 'Content-Type: application/json' -d '{oops' http://127.0.0.1:8007/v1/indicators
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' -H 'Content-Type: application/json' -d '{"sma":12}' http://127.0.0.1:8007/v1/indicators
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' -H 'Content-Type: application/json' -d '{"prices":[100,-1,102]}' http://127.0.0.1:8007/v1/indicators
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' 'http://127.0.0.1:8007/v1/series/GOLF?count=5'
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' http://127.0.0.1:8007/v1/series/ZZZZ
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' http://127.0.0.1:8007/v1/unknown
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' -H 'Content-Type: application/json' -d '{"prices":[10,11,12],"sma":12,"ema":16,"rsi":21}' http://127.0.0.1:8007/v1/indicators
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' 'http://127.0.0.1:8007/v1/series/GOLF/returns?count=1000'
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' 'http://127.0.0.1:8007/v1/series/GOLF/returns?count=29'
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' 'http://127.0.0.1:8007/v1/series/GOLF/returns?count=30'
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' 'http://127.0.0.1:8007/v1/series/GOLF/returns?count=100000'
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' 'http://127.0.0.1:8007/v1/series/GOLF/returns?count=100001'
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' 'http://127.0.0.1:8007/v1/series/GOLF/returns?count=1000oops'
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' 'http://127.0.0.1:8007/v1/series/GOLF/returns?count=999999999999999999999'
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' 'http://127.0.0.1:8007/v1/series/GOLF/returns?count='
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' 'http://127.0.0.1:8007/v1/series/ZZZZ/returns?count=1000'
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' 'http://127.0.0.1:8007/v1/series/GOLF?count=30&rsi=30'
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' -H 'Content-Type: application/json' -d '{"prices":[10,11,12],"sma":"2"}' http://127.0.0.1:8007/v1/indicators
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' -H 'Content-Type: application/json' -d '{"prices":[10,11],"sma":1,"ema":1,"rsi":1}' http://127.0.0.1:8007/v1/indicators
+$ curl -sS --max-time 5 -o /dev/null -w '%{http_code} %{time_total}
+' 'http://127.0.0.1:8007/v1/series/GOLF?count=1000&sma=12&ema=16&rsi=21'
+$ curl -sS --max-time 5 -o /dev/null -w '%{http_code} %{time_total}
+' 'http://127.0.0.1:8007/v1/series/GOLF?count=100000&sma=12&ema=16&rsi=21'
+$ docker port indicators-lab8-port9090 9090/tcp
+$ curl -sS --max-time 5 -w '
+HTTP %{http_code}
+' http://127.0.0.1:64037/health
+$ python3 lab6/results/calculate.py > lab6/results/06-cost.txt
+$ docker inspect --format '{{.State.Health.Status}}' indicators-lab8-port9090
+$ docker inspect --format '{{json .State.Health}}' indicators-lab8-port9090
+$ docker inspect --format '{{json .Config.Healthcheck.Test}}' indicators-lab8-port9090
+$ docker logs indicators-lab8-port9090
+$ docker logs --tail 12 indicators-lab8-var07
