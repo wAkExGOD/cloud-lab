@@ -1,0 +1,123 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="Развёртывание QuantFlow в AWS">
+    <mxGraphModel grid="1" page="1" pageWidth="1260" pageHeight="755">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Развёртывание QuantFlow в AWS" style="text;html=0;align=left;verticalAlign=top;fontSize=30;fontColor=#182c46;" vertex="1" parent="1">
+          <mxGeometry x="34" y="20" width="1180" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="caption" value="Вариант 7 · ECS в двух зонах доступности · проектная схема" style="text;html=0;align=left;verticalAlign=top;fontSize=19;fontColor=#182c46;" vertex="1" parent="1">
+          <mxGeometry x="36" y="65" width="1180" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="client" value="Клиенты" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#edf1f7;strokeColor=#768399;fontColor=#182c46;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="85" y="113" width="200" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="alb" value="ALB → три target group&#10;/v1/signal/* → signal-api&#10;/risk/* → risk-model (с удалением /risk)&#10;По умолчанию → indicators-api&#10;Проверка всех HTTP-целей · GET /health" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e5f0ff;strokeColor=#5074a5;fontColor=#182c46;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="323" y="108" width="522" height="142" as="geometry" />
+        </mxCell>
+        <mxCell id="nlb" value="NLB → две target group&#10;gRPC :50057 · TCP :9007&#10;Проверка TCP" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e5f0ff;strokeColor=#5074a5;fontColor=#182c46;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="894" y="113" width="321" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="aza" value="Закрытая подсеть · зона A" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f6f9fd;strokeColor=#a9bad0;fontColor=#182c46;fontSize=18;verticalAlign=top;spacingTop=12;" vertex="1" parent="1">
+          <mxGeometry x="82" y="326" width="530" height="248" as="geometry" />
+        </mxCell>
+        <mxCell id="azb" value="Закрытая подсеть · зона B" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f6f9fd;strokeColor=#a9bad0;fontColor=#182c46;fontSize=18;verticalAlign=top;spacingTop=12;" vertex="1" parent="1">
+          <mxGeometry x="650" y="326" width="530" height="248" as="geometry" />
+        </mxCell>
+        <mxCell id="ahttp" value="ECS · HTTP&#10;2 × indicators-api&#10;1 × signal-api&#10;1 × risk-model" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e2f5ee;strokeColor=#458674;fontColor=#182c46;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="108" y="378" width="238" height="166" as="geometry" />
+        </mxCell>
+        <mxCell id="bhttp" value="ECS · HTTP&#10;1 × indicators-api&#10;1 × signal-api&#10;1 × risk-model" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e2f5ee;strokeColor=#458674;fontColor=#182c46;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="672" y="378" width="238" height="166" as="geometry" />
+        </mxCell>
+        <mxCell id="atcp" value="ECS · потоки&#10;quote-service&#10;tick-feed" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e2f5ee;strokeColor=#458674;fontColor=#182c46;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="365" y="378" width="220" height="166" as="geometry" />
+        </mxCell>
+        <mxCell id="btcp" value="ECS · потоки&#10;quote-service&#10;tick-feed" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e2f5ee;strokeColor=#458674;fontColor=#182c46;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="932" y="378" width="220" height="166" as="geometry" />
+        </mxCell>
+        <mxCell id="ecr" value="Amazon ECR&#10;Образы для задач ECS" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#edf1f7;strokeColor=#768399;fontColor=#182c46;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="84" y="641" width="245" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="reporter" value="ECS RunTask · reporter&#10;Запросы к ALB" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e2f5ee;strokeColor=#458674;fontColor=#182c46;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="420" y="641" width="371" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="Amazon S3&#10;cloud-lab-var07" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff1d8;strokeColor=#a57a39;fontColor=#182c46;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="877" y="641" width="301" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="edge0" parent="1" edge="1" source="client" target="alb" style="edgeStyle=segmentEdgeStyle;endArrow=block;strokeColor=#486180;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.24;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge1" parent="1" edge="1" source="client" target="nlb" style="edgeStyle=segmentEdgeStyle;endArrow=block;strokeColor=#486180;strokeWidth=2;exitX=0.5;exitY=0;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="185" y="101" />
+              <mxPoint x="1054.5" y="101" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge2" parent="1" edge="1" source="alb" target="ahttp" style="edgeStyle=segmentEdgeStyle;endArrow=block;strokeColor=#486180;strokeWidth=2;exitX=0.2;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="427.4" y="277" />
+              <mxPoint x="227" y="277" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge3" parent="1" edge="1" source="alb" target="bhttp" style="edgeStyle=segmentEdgeStyle;endArrow=block;strokeColor=#486180;strokeWidth=2;exitX=0.85;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="766.7" y="299" />
+              <mxPoint x="791" y="299" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge4" parent="1" edge="1" source="nlb" target="atcp" style="edgeStyle=segmentEdgeStyle;endArrow=block;strokeColor=#486180;strokeWidth=2;exitX=0.2;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="958.2" y="285" />
+              <mxPoint x="475" y="285" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge5" parent="1" edge="1" source="nlb" target="btcp" style="edgeStyle=segmentEdgeStyle;endArrow=block;strokeColor=#486180;strokeWidth=2;exitX=0.75;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1134.75" y="309" />
+              <mxPoint x="1042" y="309" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge6" parent="1" edge="1" source="ecr" target="ahttp" style="edgeStyle=segmentEdgeStyle;endArrow=block;strokeColor=#486180;strokeWidth=2;exitX=0.58;exitY=0;entryX=0.5;entryY=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge7" parent="1" edge="1" source="ecr" target="reporter" style="edgeStyle=segmentEdgeStyle;endArrow=block;strokeColor=#486180;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge8" parent="1" edge="1" source="reporter" target="alb" style="edgeStyle=segmentEdgeStyle;endArrow=block;strokeColor=#486180;strokeWidth=2;exitX=0.55;exitY=0;entryX=0.6;entryY=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="624" y="620" />
+              <mxPoint x="629" y="620" />
+              <mxPoint x="629" y="264" />
+              <mxPoint x="636.2" y="264" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge9" parent="1" edge="1" source="reporter" target="s3" style="edgeStyle=segmentEdgeStyle;endArrow=block;strokeColor=#486180;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

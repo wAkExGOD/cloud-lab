@@ -1,0 +1,85 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="Потоковая аналитика QuantFlow">
+    <mxGraphModel grid="1" page="1" pageWidth="1260" pageHeight="816">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Потоковая аналитика QuantFlow" style="text;html=0;align=left;verticalAlign=top;fontSize=30;fontColor=#182c46;" vertex="1" parent="1">
+          <mxGeometry x="34" y="20" width="1180" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="caption" value="Вариант 7 · пять шардов в опыте · десять шардов по расчёту промышленной нагрузки" style="text;html=0;align=left;verticalAlign=top;fontSize=19;fontColor=#182c46;" vertex="1" parent="1">
+          <mxGeometry x="36" y="65" width="1180" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="source" value="Генератор котировок&#10;8 инструментов × 300 записей" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#edf1f7;strokeColor=#768399;fontColor=#182c46;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="46" y="159" width="273" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="kinesis" value="Kinesis Data Streams&#10;5 шардов в опыте&#10;PartitionKey = symbol" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e5f0ff;strokeColor=#5074a5;fontColor=#182c46;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="379" y="148" width="332" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="lambda" value="AWS Lambda&#10;BatchSize 100 · окно 5 с&#10;ParallelizationFactor 5&#10;Декодирование и поиск аномалий" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e2f5ee;strokeColor=#458674;fontColor=#182c46;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="790" y="133" width="420" height="152" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="Amazon S3 · архив&#10;Исходные котировки&#10;Отдельный архивный потребитель" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff1d8;strokeColor=#a57a39;fontColor=#182c46;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="335" y="353" width="366" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="ddb" value="DynamoDB · итоги окон&#10;Ключ (symbol, window_start)&#10;Локально пишет kinesis_consumer.py" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff1d8;strokeColor=#a57a39;fontColor=#182c46;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="758" y="353" width="452" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="sns" value="Amazon SNS · аномалии&#10;Фильтры по severity и symbol" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e5f0ff;strokeColor=#5074a5;fontColor=#182c46;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="758" y="532" width="452" height="87" as="geometry" />
+        </mxCell>
+        <mxCell id="audit" value="SQS · audit&#10;Все события" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#edf1f7;strokeColor=#768399;fontColor=#182c46;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="583" y="688" width="276" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="risk" value="SQS · risk&#10;Только severity = high" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#edf1f7;strokeColor=#768399;fontColor=#182c46;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="911" y="688" width="299" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="edge0" parent="1" edge="1" source="source" target="kinesis" style="edgeStyle=segmentEdgeStyle;endArrow=block;strokeColor=#486180;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge1" parent="1" edge="1" source="kinesis" target="lambda" style="edgeStyle=segmentEdgeStyle;endArrow=block;strokeColor=#486180;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge2" parent="1" edge="1" source="kinesis" target="s3" style="edgeStyle=segmentEdgeStyle;endArrow=block;strokeColor=#486180;strokeWidth=2;exitX=0.45;exitY=1;entryX=0.53;entryY=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge3" parent="1" edge="1" source="lambda" target="ddb" style="edgeStyle=segmentEdgeStyle;endArrow=block;strokeColor=#486180;strokeWidth=2;exitX=0.55;exitY=1;entryX=0.58;entryY=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge4" parent="1" edge="1" source="lambda" target="sns" style="edgeStyle=segmentEdgeStyle;endArrow=block;strokeColor=#486180;strokeWidth=2;exitX=1;exitY=0.6;entryX=1;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1235" y="224.2" />
+              <mxPoint x="1235" y="575.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge5" parent="1" edge="1" source="sns" target="audit" style="edgeStyle=segmentEdgeStyle;endArrow=block;strokeColor=#486180;strokeWidth=2;exitX=0.2;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="848.4" y="652" />
+              <mxPoint x="721" y="652" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge6" parent="1" edge="1" source="sns" target="risk" style="edgeStyle=segmentEdgeStyle;endArrow=block;strokeColor=#486180;strokeWidth=2;exitX=0.65;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1051.8" y="652" />
+              <mxPoint x="1060.5" y="652" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

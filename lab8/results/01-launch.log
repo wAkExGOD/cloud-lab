@@ -1,0 +1,268 @@
+ Image motoserver/moto:5.2.3 Pulling 
+ Image nginx:1.29-alpine Pulling 
+ 662c8d6f6620 Pulling fs layer 0B
+ a96b658a00fe Pulling fs layer 0B
+ a89d14ef5abe Pulling fs layer 0B
+ 10cbc192f783 Pulling fs layer 0B
+ d17f077ada11 Pulling fs layer 0B
+ 910c2a6cad6d Pulling fs layer 0B
+ 83fbf849ee89 Pulling fs layer 0B
+ 634f1d1ce0f7 Pulling fs layer 0B
+ 669c882640a0 Pulling fs layer 0B
+ 6d1e8f79d7a4 Pulling fs layer 0B
+ 58e1680711ea Pulling fs layer 0B
+ 5de55e5ef9c0 Pulling fs layer 0B
+ c45cfaf7b0f1 Pulling fs layer 0B
+ 41c81bffa55e Pulling fs layer 0B
+ 4f4fb700ef54 Pulling fs layer 0B
+ 81dcb922cbd3 Pulling fs layer 0B
+ 4f4fb700ef54 Already exists 0B
+ 44136fa355b3 Already exists 0B
+ 662c8d6f6620 Downloading 1.049MB
+ 662c8d6f6620 Downloading 5.243MB
+ a96b658a00fe Download complete 0B
+ 662c8d6f6620 Downloading 6.291MB
+ 662c8d6f6620 Downloading 11.53MB
+ 662c8d6f6620 Downloading 14.68MB
+ a89d14ef5abe Download complete 0B
+ 662c8d6f6620 Downloading 18.87MB
+ 662c8d6f6620 Download complete 0B
+ 910c2a6cad6d Download complete 0B
+ 10cbc192f783 Download complete 0B
+ d17f077ada11 Downloading 3.146MB
+ 634f1d1ce0f7 Download complete 0B
+ 83fbf849ee89 Download complete 0B
+ d17f077ada11 Download complete 0B
+ d17f077ada11 Extracting 1B
+ d17f077ada11 Extracting 1B
+ d17f077ada11 Extracting 1B
+ 81dcb922cbd3 Downloading 1.049MB
+ d17f077ada11 Extracting 1B
+ 81dcb922cbd3 Downloading 5.243MB
+ d17f077ada11 Extracting 1B
+ 81dcb922cbd3 Downloading 8.389MB
+ d17f077ada11 Extracting 1B
+ 6d1e8f79d7a4 Downloading 1.049MB
+ 81dcb922cbd3 Downloading 10.49MB
+ d17f077ada11 Extracting 1B
+ 6d1e8f79d7a4 Downloading 2.097MB
+ 81dcb922cbd3 Downloading 14.68MB
+ d17f077ada11 Extracting 1B
+ 6d1e8f79d7a4 Downloading 3.146MB
+ 81dcb922cbd3 Downloading 18.87MB
+ d17f077ada11 Extracting 1B
+ 6d1e8f79d7a4 Downloading 4.194MB
+ 81dcb922cbd3 Downloading 22.02MB
+ d17f077ada11 Extracting 1B
+ 6d1e8f79d7a4 Downloading 5.243MB
+ 81dcb922cbd3 Downloading 24.12MB
+ d17f077ada11 Extracting 1B
+ 6d1e8f79d7a4 Downloading 5.243MB
+ 81dcb922cbd3 Downloading 24.12MB
+ d17f077ada11 Extracting 2B
+ 81dcb922cbd3 Downloading 26.21MB
+ 6d1e8f79d7a4 Downloading 6.291MB
+ d17f077ada11 Extracting 2B
+ 6d1e8f79d7a4 Downloading 8.389MB
+ 81dcb922cbd3 Downloading 29.36MB
+ d17f077ada11 Extracting 2B
+ 6d1e8f79d7a4 Downloading 8.389MB
+ 81dcb922cbd3 Downloading 30.41MB
+ d17f077ada11 Extracting 2B
+ 6d1e8f79d7a4 Downloading 9.437MB
+ 81dcb922cbd3 Downloading 32.51MB
+ d17f077ada11 Extracting 2B
+ 6d1e8f79d7a4 Downloading 9.437MB
+ 81dcb922cbd3 Downloading 34.6MB
+ d17f077ada11 Extracting 2B
+ 6d1e8f79d7a4 Downloading 10.49MB
+ 81dcb922cbd3 Downloading 35.65MB
+ d17f077ada11 Extracting 2B
+ 6d1e8f79d7a4 Downloading 11.53MB
+ 81dcb922cbd3 Downloading 37.75MB
+ d17f077ada11 Extracting 2B
+ 6d1e8f79d7a4 Downloading 12.58MB
+ 81dcb922cbd3 Downloading 38.8MB
+ d17f077ada11 Extracting 2B
+ 669c882640a0 Downloading 1.049MB
+ 6d1e8f79d7a4 Download complete 0B
+ 81dcb922cbd3 Downloading 40.89MB
+ d17f077ada11 Extracting 2B
+ 81dcb922cbd3 Downloading 42.99MB
+ 669c882640a0 Downloading 1.049MB
+ d17f077ada11 Extracting 3B
+ 81dcb922cbd3 Downloading 45.09MB
+ 669c882640a0 Downloading 1.049MB
+ d17f077ada11 Extracting 3B
+ 669c882640a0 Downloading 1.049MB
+ 81dcb922cbd3 Downloading 47.19MB
+ d17f077ada11 Extracting 3B
+ 669c882640a0 Downloading 1.049MB
+ 81dcb922cbd3 Downloading 49.28MB
+ d17f077ada11 Extracting 3B
+ 669c882640a0 Downloading 1.049MB
+ 58e1680711ea Download complete 0B
+ 81dcb922cbd3 Downloading 51.38MB
+ d17f077ada11 Extracting 3B
+ 669c882640a0 Downloading 1.049MB
+ 81dcb922cbd3 Downloading 53.48MB
+ d17f077ada11 Extracting 3B
+ 669c882640a0 Downloading 1.049MB
+ 81dcb922cbd3 Downloading 55.57MB
+ d17f077ada11 Extracting 3B
+ 669c882640a0 Downloading 1.049MB
+ 81dcb922cbd3 Downloading 58.72MB
+ d17f077ada11 Extracting 3B
+ 669c882640a0 Downloading 1.049MB
+ 81dcb922cbd3 Downloading 60.82MB
+ d17f077ada11 Extracting 3B
+ 669c882640a0 Downloading 1.049MB
+ 81dcb922cbd3 Downloading 62.91MB
+ d17f077ada11 Extracting 3B
+ 81dcb922cbd3 Downloading 62.91MB
+ 669c882640a0 Downloading 1.049MB
+ d17f077ada11 Extracting 4B
+ 669c882640a0 Downloading 1.049MB
+ 81dcb922cbd3 Downloading 65.01MB
+ 5de55e5ef9c0 Downloading 1.049MB
+ d17f077ada11 Extracting 4B
+ 81dcb922cbd3 Downloading 66.06MB
+ 5de55e5ef9c0 Downloading 2.097MB
+ 669c882640a0 Downloading 1.049MB
+ d17f077ada11 Extracting 4B
+ 669c882640a0 Downloading 1.049MB
+ 81dcb922cbd3 Downloading 67.11MB
+ 5de55e5ef9c0 Downloading 3.146MB
+ d17f077ada11 Extracting 4B
+ 669c882640a0 Downloading 2.097MB
+ 81dcb922cbd3 Downloading 68.16MB
+ 5de55e5ef9c0 Download complete 0B
+ 5de55e5ef9c0 Extracting 1B
+ d17f077ada11 Extracting 4B
+ 669c882640a0 Downloading 2.097MB
+ 81dcb922cbd3 Download complete 0B
+ 5de55e5ef9c0 Pull complete 0B
+ d17f077ada11 Extracting 4B
+ 669c882640a0 Downloading 2.097MB
+ d17f077ada11 Extracting 4B
+ c45cfaf7b0f1 Downloading 2.097MB
+ 669c882640a0 Download complete 0B
+ d17f077ada11 Extracting 4B
+ c45cfaf7b0f1 Downloading 4.194MB
+ 41c81bffa55e Download complete 0B
+ 6d1e8f79d7a4 Extracting 1B
+ 41c81bffa55e Pull complete 0B
+ d17f077ada11 Extracting 4B
+ c45cfaf7b0f1 Downloading 7.34MB
+ 6d1e8f79d7a4 Extracting 1B
+ d17f077ada11 Extracting 5B
+ a96b658a00fe Pull complete 0B
+ c45cfaf7b0f1 Download complete 0B
+ af9d05483a4c Download complete 0B
+ a89d14ef5abe Pull complete 0B
+ 662c8d6f6620 Extracting 1B
+ 6d1e8f79d7a4 Pull complete 0B
+ 58e1680711ea Pull complete 0B
+ 910c2a6cad6d Pull complete 0B
+ 10cbc192f783 Pull complete 0B
+ 634f1d1ce0f7 Pull complete 0B
+ c45cfaf7b0f1 Extracting 1B
+ 83fbf849ee89 Pull complete 0B
+ d17f077ada11 Pull complete 0B
+ 662c8d6f6620 Extracting 1B
+ c45cfaf7b0f1 Extracting 1B
+ 6fe7ecffd0b2 Download complete 0B
+ 59993c59bb89 Download complete 0B
+ 662c8d6f6620 Extracting 1B
+ c45cfaf7b0f1 Extracting 1B
+ 662c8d6f6620 Pull complete 0B
+ Image nginx:1.29-alpine Pulled 
+ 4f4fb700ef54 Pull complete 0B
+ 81dcb922cbd3 Extracting 1B
+ c45cfaf7b0f1 Pull complete 0B
+ 81dcb922cbd3 Extracting 1B
+ 81dcb922cbd3 Extracting 1B
+ 81dcb922cbd3 Extracting 1B
+ 81dcb922cbd3 Extracting 1B
+ 81dcb922cbd3 Extracting 1B
+ 81dcb922cbd3 Extracting 1B
+ 81dcb922cbd3 Extracting 1B
+ 81dcb922cbd3 Extracting 1B
+ 81dcb922cbd3 Extracting 1B
+ 81dcb922cbd3 Pull complete 0B
+ 669c882640a0 Pull complete 0B
+ Image motoserver/moto:5.2.3 Pulled 
+ Network quantflow-lab8_default Creating 
+ Network quantflow-lab8_default Created 
+ Container quantflow-lab8-tick-feed-1 Creating 
+ Container quantflow-lab8-indicators-api-2 Creating 
+ Container quantflow-lab8-moto-1 Creating 
+ Container quantflow-lab8-quote-service-1 Creating 
+ Container quantflow-lab8-signal-api-1 Creating 
+ Container quantflow-lab8-indicators-api-1 Creating 
+ Container quantflow-lab8-indicators-api-3 Creating 
+ Container quantflow-lab8-signal-api-2 Creating 
+ Container quantflow-lab8-risk-model-1 Creating 
+ Container quantflow-lab8-indicators-api-3 Created 
+ Container quantflow-lab8-tick-feed-1 Created 
+ Container quantflow-lab8-indicators-api-2 Created 
+ Container quantflow-lab8-quote-service-1 Created 
+ Container quantflow-lab8-signal-api-2 Created 
+ Container quantflow-lab8-risk-model-1 Created 
+ Container quantflow-lab8-gateway-1 Creating 
+ Container quantflow-lab8-moto-1 Created 
+ Container quantflow-lab8-signal-api-1 Created 
+ Container quantflow-lab8-indicators-api-1 Created 
+ Container quantflow-lab8-gateway-1 Created 
+ Container quantflow-lab8-tick-feed-1 Starting 
+ Container quantflow-lab8-quote-service-1 Starting 
+ Container quantflow-lab8-indicators-api-1 Starting 
+ Container quantflow-lab8-moto-1 Starting 
+ Container quantflow-lab8-risk-model-1 Starting 
+ Container quantflow-lab8-signal-api-1 Starting 
+ Container quantflow-lab8-tick-feed-1 Started 
+ Container quantflow-lab8-quote-service-1 Started 
+ Container quantflow-lab8-indicators-api-1 Started 
+ Container quantflow-lab8-indicators-api-2 Starting 
+ Container quantflow-lab8-moto-1 Started 
+ Container quantflow-lab8-risk-model-1 Started 
+ Container quantflow-lab8-risk-model-1 Waiting 
+ Container quantflow-lab8-signal-api-1 Started 
+ Container quantflow-lab8-signal-api-2 Starting 
+ Container quantflow-lab8-indicators-api-2 Started 
+ Container quantflow-lab8-indicators-api-3 Starting 
+ Container quantflow-lab8-indicators-api-3 Started 
+ Container quantflow-lab8-indicators-api-3 Waiting 
+ Container quantflow-lab8-indicators-api-2 Waiting 
+ Container quantflow-lab8-indicators-api-1 Waiting 
+ Container quantflow-lab8-signal-api-2 Started 
+ Container quantflow-lab8-signal-api-2 Waiting 
+ Container quantflow-lab8-signal-api-1 Waiting 
+ Container quantflow-lab8-risk-model-1 Healthy 
+ Container quantflow-lab8-indicators-api-3 Healthy 
+ Container quantflow-lab8-indicators-api-2 Healthy 
+ Container quantflow-lab8-indicators-api-1 Healthy 
+ Container quantflow-lab8-signal-api-2 Healthy 
+ Container quantflow-lab8-signal-api-1 Healthy 
+ Container quantflow-lab8-gateway-1 Starting 
+ Container quantflow-lab8-gateway-1 Started 
+ Container quantflow-lab8-tick-feed-1 Waiting 
+ Container quantflow-lab8-indicators-api-3 Waiting 
+ Container quantflow-lab8-indicators-api-2 Waiting 
+ Container quantflow-lab8-indicators-api-1 Waiting 
+ Container quantflow-lab8-gateway-1 Waiting 
+ Container quantflow-lab8-signal-api-2 Waiting 
+ Container quantflow-lab8-signal-api-1 Waiting 
+ Container quantflow-lab8-moto-1 Waiting 
+ Container quantflow-lab8-risk-model-1 Waiting 
+ Container quantflow-lab8-quote-service-1 Waiting 
+ Container quantflow-lab8-tick-feed-1 Healthy 
+ Container quantflow-lab8-quote-service-1 Healthy 
+ Container quantflow-lab8-gateway-1 Healthy 
+ Container quantflow-lab8-risk-model-1 Healthy 
+ Container quantflow-lab8-moto-1 Healthy 
+ Container quantflow-lab8-signal-api-2 Healthy 
+ Container quantflow-lab8-signal-api-1 Healthy 
+ Container quantflow-lab8-indicators-api-3 Healthy 
+ Container quantflow-lab8-indicators-api-2 Healthy 
+ Container quantflow-lab8-indicators-api-1 Healthy 

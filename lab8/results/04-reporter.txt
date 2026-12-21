@@ -1,0 +1,6 @@
+событие опубликовано: arn:aws:sns:us-east-1:123456789012:reports-ready
+отчёт сохранён: s3://cloud-lab-var07/reports/GOLF/report.json
+{"sma": {"value": 102.60833333333346, "window": 12}, "rsi": {"period": 21, "value": 48.5899879247792}, "volatility_forecast": 0.00042369270556720745, "served_by": "172.19.0.8:8080"}
+событие опубликовано: arn:aws:sns:us-east-1:123456789012:reports-ready
+отчёт сохранён: s3://cloud-lab-var07/reports/GOLF/report.json
+{"sma": {"value": 102.60833333333346, "window": 12}, "rsi": {"period": 21, "value": 48.5899879247792}, "volatility_forecast": 0.00042369270556720745, "served_by": "172.19.0.9:8080"}

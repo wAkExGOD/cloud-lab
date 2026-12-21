@@ -1,0 +1,35 @@
+объекты: ['reports/GOLF/report.json']
+{
+  "symbol": "GOLF",
+  "generated_at": 1797864708,
+  "indicators": {
+    "count": 1000,
+    "ema": {
+      "value": 102.59318750669804,
+      "window": 16
+    },
+    "last": 102.58,
+    "max_drawdown": 0.015489705599384255,
+    "rsi": {
+      "period": 21,
+      "value": 48.5899879247792
+    },
+    "sma": {
+      "value": 102.60833333333346,
+      "window": 12
+    },
+    "symbol": "GOLF",
+    "volatility": 0.0004243626932253888
+  },
+  "risk": {
+    "model": "ewma-riskmetrics",
+    "version": "1.0.0",
+    "lambda": 0.94,
+    "n_returns": 999,
+    "volatility_forecast": 0.00042369270556720745,
+    "anomaly_score": 0.915686899603498,
+    "is_anomaly": false,
+    "symbol": "GOLF"
+  },
+  "served_by": "172.19.0.9:8080"
+}

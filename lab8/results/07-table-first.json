@@ -1,0 +1,922 @@
+[
+  {
+    "avg_price": {
+      "N": "102.5342"
+    },
+    "count": {
+      "N": "60"
+    },
+    "max_price": {
+      "N": "102.83"
+    },
+    "min_price": {
+      "N": "102.34"
+    },
+    "symbol": {
+      "S": "GOLF"
+    },
+    "volume": {
+      "N": "33750"
+    },
+    "window_start": {
+      "N": "1767225600000"
+    }
+  },
+  {
+    "avg_price": {
+      "N": "102.872"
+    },
+    "count": {
+      "N": "60"
+    },
+    "max_price": {
+      "N": "103.05"
+    },
+    "min_price": {
+      "N": "102.68"
+    },
+    "symbol": {
+      "S": "GOLF"
+    },
+    "volume": {
+      "N": "30474"
+    },
+    "window_start": {
+      "N": "1767225660000"
+    }
+  },
+  {
+    "avg_price": {
+      "N": "102.8347"
+    },
+    "count": {
+      "N": "60"
+    },
+    "max_price": {
+      "N": "102.97"
+    },
+    "min_price": {
+      "N": "102.7"
+    },
+    "symbol": {
+      "S": "GOLF"
+    },
+    "volume": {
+      "N": "32095"
+    },
+    "window_start": {
+      "N": "1767225720000"
+    }
+  },
+  {
+    "avg_price": {
+      "N": "103.0142"
+    },
+    "count": {
+      "N": "60"
+    },
+    "max_price": {
+      "N": "103.13"
+    },
+    "min_price": {
+      "N": "102.86"
+    },
+    "symbol": {
+      "S": "GOLF"
+    },
+    "volume": {
+      "N": "30435"
+    },
+    "window_start": {
+      "N": "1767225780000"
+    }
+  },
+  {
+    "avg_price": {
+      "N": "102.9372"
+    },
+    "count": {
+      "N": "60"
+    },
+    "max_price": {
+      "N": "103.09"
+    },
+    "min_price": {
+      "N": "102.73"
+    },
+    "symbol": {
+      "S": "GOLF"
+    },
+    "volume": {
+      "N": "31432"
+    },
+    "window_start": {
+      "N": "1767225840000"
+    }
+  },
+  {
+    "avg_price": {
+      "N": "110.0525"
+    },
+    "count": {
+      "N": "60"
+    },
+    "max_price": {
+      "N": "110.25"
+    },
+    "min_price": {
+      "N": "109.91"
+    },
+    "symbol": {
+      "S": "HOTEL"
+    },
+    "volume": {
+      "N": "30691"
+    },
+    "window_start": {
+      "N": "1767225600000"
+    }
+  },
+  {
+    "avg_price": {
+      "N": "110.1652"
+    },
+    "count": {
+      "N": "60"
+    },
+    "max_price": {
+      "N": "110.29"
+    },
+    "min_price": {
+      "N": "110.05"
+    },
+    "symbol": {
+      "S": "HOTEL"
+    },
+    "volume": {
+      "N": "31509"
+    },
+    "window_start": {
+      "N": "1767225660000"
+    }
+  },
+  {
+    "avg_price": {
+      "N": "110.2868"
+    },
+    "count": {
+      "N": "60"
+    },
+    "max_price": {
+      "N": "110.4"
+    },
+    "min_price": {
+      "N": "110.17"
+    },
+    "symbol": {
+      "S": "HOTEL"
+    },
+    "volume": {
+      "N": "36329"
+    },
+    "window_start": {
+      "N": "1767225720000"
+    }
+  },
+  {
+    "avg_price": {
+      "N": "110.2017"
+    },
+    "count": {
+      "N": "60"
+    },
+    "max_price": {
+      "N": "110.29"
+    },
+    "min_price": {
+      "N": "110.08"
+    },
+    "symbol": {
+      "S": "HOTEL"
+    },
+    "volume": {
+      "N": "35321"
+    },
+    "window_start": {
+      "N": "1767225780000"
+    }
+  },
+  {
+    "avg_price": {
+      "N": "110.3732"
+    },
+    "count": {
+      "N": "60"
+    },
+    "max_price": {
+      "N": "110.62"
+    },
+    "min_price": {
+      "N": "110.23"
+    },
+    "symbol": {
+      "S": "HOTEL"
+    },
+    "volume": {
+      "N": "31528"
+    },
+    "window_start": {
+      "N": "1767225840000"
+    }
+  },
+  {
+    "avg_price": {
+      "N": "117.6412"
+    },
+    "count": {
+      "N": "60"
+    },
+    "max_price": {
+      "N": "117.77"
+    },
+    "min_price": {
+      "N": "117.47"
+    },
+    "symbol": {
+      "S": "INDIA"
+    },
+    "volume": {
+      "N": "36304"
+    },
+    "window_start": {
+      "N": "1767225600000"
+    }
+  },
+  {
+    "avg_price": {
+      "N": "117.7063"
+    },
+    "count": {
+      "N": "60"
+    },
+    "max_price": {
+      "N": "117.92"
+    },
+    "min_price": {
+      "N": "117.54"
+    },
+    "symbol": {
+      "S": "INDIA"
+    },
+    "volume": {
+      "N": "30662"
+    },
+    "window_start": {
+      "N": "1767225660000"
+    }
+  },
+  {
+    "avg_price": {
+      "N": "117.7888"
+    },
+    "count": {
+      "N": "60"
+    },
+    "max_price": {
+      "N": "117.92"
+    },
+    "min_price": {
+      "N": "117.6"
+    },
+    "symbol": {
+      "S": "INDIA"
+    },
+    "volume": {
+      "N": "32827"
+    },
+    "window_start": {
+      "N": "1767225720000"
+    }
+  },
+  {
+    "avg_price": {
+      "N": "117.8737"
+    },
+    "count": {
+      "N": "60"
+    },
+    "max_price": {
+      "N": "118.01"
+    },
+    "min_price": {
+      "N": "117.72"
+    },
+    "symbol": {
+      "S": "INDIA"
+    },
+    "volume": {
+      "N": "29937"
+    },
+    "window_start": {
+      "N": "1767225780000"
+    }
+  },
+  {
+    "avg_price": {
+      "N": "117.7845"
+    },
+    "count": {
+      "N": "60"
+    },
+    "max_price": {
+      "N": "117.9"
+    },
+    "min_price": {
+      "N": "117.68"
+    },
+    "symbol": {
+      "S": "INDIA"
+    },
+    "volume": {
+      "N": "35060"
+    },
+    "window_start": {
+      "N": "1767225840000"
+    }
+  },
+  {
+    "avg_price": {
+      "N": "124.9328"
+    },
+    "count": {
+      "N": "60"
+    },
+    "max_price": {
+      "N": "125.09"
+    },
+    "min_price": {
+      "N": "124.79"
+    },
+    "symbol": {
+      "S": "JULIETT"
+    },
+    "volume": {
+      "N": "31478"
+    },
+    "window_start": {
+      "N": "1767225600000"
+    }
+  },
+  {
+    "avg_price": {
+      "N": "125.028"
+    },
+    "count": {
+      "N": "60"
+    },
+    "max_price": {
+      "N": "125.17"
+    },
+    "min_price": {
+      "N": "124.91"
+    },
+    "symbol": {
+      "S": "JULIETT"
+    },
+    "volume": {
+      "N": "32125"
+    },
+    "window_start": {
+      "N": "1767225660000"
+    }
+  },
+  {
+    "avg_price": {
+      "N": "125.0907"
+    },
+    "count": {
+      "N": "60"
+    },
+    "max_price": {
+      "N": "125.25"
+    },
+    "min_price": {
+      "N": "124.91"
+    },
+    "symbol": {
+      "S": "JULIETT"
+    },
+    "volume": {
+      "N": "32603"
+    },
+    "window_start": {
+      "N": "1767225720000"
+    }
+  },
+  {
+    "avg_price": {
+      "N": "125.215"
+    },
+    "count": {
+      "N": "60"
+    },
+    "max_price": {
+      "N": "125.35"
+    },
+    "min_price": {
+      "N": "125.08"
+    },
+    "symbol": {
+      "S": "JULIETT"
+    },
+    "volume": {
+      "N": "33394"
+    },
+    "window_start": {
+      "N": "1767225780000"
+    }
+  },
+  {
+    "avg_price": {
+      "N": "124.9543"
+    },
+    "count": {
+      "N": "60"
+    },
+    "max_price": {
+      "N": "125.16"
+    },
+    "min_price": {
+      "N": "124.7"
+    },
+    "symbol": {
+      "S": "JULIETT"
+    },
+    "volume": {
+      "N": "33733"
+    },
+    "window_start": {
+      "N": "1767225840000"
+    }
+  },
+  {
+    "avg_price": {
+      "N": "132.6295"
+    },
+    "count": {
+      "N": "60"
+    },
+    "max_price": {
+      "N": "132.78"
+    },
+    "min_price": {
+      "N": "132.44"
+    },
+    "symbol": {
+      "S": "KILO"
+    },
+    "volume": {
+      "N": "33295"
+    },
+    "window_start": {
+      "N": "1767225600000"
+    }
+  },
+  {
+    "avg_price": {
+      "N": "132.3752"
+    },
+    "count": {
+      "N": "60"
+    },
+    "max_price": {
+      "N": "132.59"
+    },
+    "min_price": {
+      "N": "132.19"
+    },
+    "symbol": {
+      "S": "KILO"
+    },
+    "volume": {
+      "N": "36622"
+    },
+    "window_start": {
+      "N": "1767225660000"
+    }
+  },
+  {
+    "avg_price": {
+      "N": "132.4127"
+    },
+    "count": {
+      "N": "60"
+    },
+    "max_price": {
+      "N": "132.59"
+    },
+    "min_price": {
+      "N": "132.26"
+    },
+    "symbol": {
+      "S": "KILO"
+    },
+    "volume": {
+      "N": "31693"
+    },
+    "window_start": {
+      "N": "1767225720000"
+    }
+  },
+  {
+    "avg_price": {
+      "N": "132.1762"
+    },
+    "count": {
+      "N": "60"
+    },
+    "max_price": {
+      "N": "132.36"
+    },
+    "min_price": {
+      "N": "131.99"
+    },
+    "symbol": {
+      "S": "KILO"
+    },
+    "volume": {
+      "N": "33694"
+    },
+    "window_start": {
+      "N": "1767225780000"
+    }
+  },
+  {
+    "avg_price": {
+      "N": "131.9785"
+    },
+    "count": {
+      "N": "60"
+    },
+    "max_price": {
+      "N": "132.15"
+    },
+    "min_price": {
+      "N": "131.79"
+    },
+    "symbol": {
+      "S": "KILO"
+    },
+    "volume": {
+      "N": "30161"
+    },
+    "window_start": {
+      "N": "1767225840000"
+    }
+  },
+  {
+    "avg_price": {
+      "N": "140.0915"
+    },
+    "count": {
+      "N": "60"
+    },
+    "max_price": {
+      "N": "140.22"
+    },
+    "min_price": {
+      "N": "139.95"
+    },
+    "symbol": {
+      "S": "LIMA"
+    },
+    "volume": {
+      "N": "32693"
+    },
+    "window_start": {
+      "N": "1767225600000"
+    }
+  },
+  {
+    "avg_price": {
+      "N": "140.0317"
+    },
+    "count": {
+      "N": "60"
+    },
+    "max_price": {
+      "N": "140.18"
+    },
+    "min_price": {
+      "N": "139.94"
+    },
+    "symbol": {
+      "S": "LIMA"
+    },
+    "volume": {
+      "N": "28867"
+    },
+    "window_start": {
+      "N": "1767225660000"
+    }
+  },
+  {
+    "avg_price": {
+      "N": "140.0223"
+    },
+    "count": {
+      "N": "60"
+    },
+    "max_price": {
+      "N": "140.22"
+    },
+    "min_price": {
+      "N": "139.82"
+    },
+    "symbol": {
+      "S": "LIMA"
+    },
+    "volume": {
+      "N": "33699"
+    },
+    "window_start": {
+      "N": "1767225720000"
+    }
+  },
+  {
+    "avg_price": {
+      "N": "140.3647"
+    },
+    "count": {
+      "N": "60"
+    },
+    "max_price": {
+      "N": "140.49"
+    },
+    "min_price": {
+      "N": "140.13"
+    },
+    "symbol": {
+      "S": "LIMA"
+    },
+    "volume": {
+      "N": "33159"
+    },
+    "window_start": {
+      "N": "1767225780000"
+    }
+  },
+  {
+    "avg_price": {
+      "N": "140.4423"
+    },
+    "count": {
+      "N": "60"
+    },
+    "max_price": {
+      "N": "140.61"
+    },
+    "min_price": {
+      "N": "140.3"
+    },
+    "symbol": {
+      "S": "LIMA"
+    },
+    "volume": {
+      "N": "34958"
+    },
+    "window_start": {
+      "N": "1767225840000"
+    }
+  },
+  {
+    "avg_price": {
+      "N": "147.085"
+    },
+    "count": {
+      "N": "60"
+    },
+    "max_price": {
+      "N": "147.48"
+    },
+    "min_price": {
+      "N": "146.85"
+    },
+    "symbol": {
+      "S": "MIKE"
+    },
+    "volume": {
+      "N": "30504"
+    },
+    "window_start": {
+      "N": "1767225600000"
+    }
+  },
+  {
+    "avg_price": {
+      "N": "146.9337"
+    },
+    "count": {
+      "N": "60"
+    },
+    "max_price": {
+      "N": "147.25"
+    },
+    "min_price": {
+      "N": "146.73"
+    },
+    "symbol": {
+      "S": "MIKE"
+    },
+    "volume": {
+      "N": "31602"
+    },
+    "window_start": {
+      "N": "1767225660000"
+    }
+  },
+  {
+    "avg_price": {
+      "N": "147.0923"
+    },
+    "count": {
+      "N": "60"
+    },
+    "max_price": {
+      "N": "147.28"
+    },
+    "min_price": {
+      "N": "146.94"
+    },
+    "symbol": {
+      "S": "MIKE"
+    },
+    "volume": {
+      "N": "30957"
+    },
+    "window_start": {
+      "N": "1767225720000"
+    }
+  },
+  {
+    "avg_price": {
+      "N": "147.1148"
+    },
+    "count": {
+      "N": "60"
+    },
+    "max_price": {
+      "N": "147.32"
+    },
+    "min_price": {
+      "N": "146.86"
+    },
+    "symbol": {
+      "S": "MIKE"
+    },
+    "volume": {
+      "N": "35167"
+    },
+    "window_start": {
+      "N": "1767225780000"
+    }
+  },
+  {
+    "avg_price": {
+      "N": "146.7243"
+    },
+    "count": {
+      "N": "60"
+    },
+    "max_price": {
+      "N": "146.92"
+    },
+    "min_price": {
+      "N": "146.53"
+    },
+    "symbol": {
+      "S": "MIKE"
+    },
+    "volume": {
+      "N": "34028"
+    },
+    "window_start": {
+      "N": "1767225840000"
+    }
+  },
+  {
+    "avg_price": {
+      "N": "154.964"
+    },
+    "count": {
+      "N": "60"
+    },
+    "max_price": {
+      "N": "155.1"
+    },
+    "min_price": {
+      "N": "154.83"
+    },
+    "symbol": {
+      "S": "NOVEMBER"
+    },
+    "volume": {
+      "N": "34434"
+    },
+    "window_start": {
+      "N": "1767225600000"
+    }
+  },
+  {
+    "avg_price": {
+      "N": "154.818"
+    },
+    "count": {
+      "N": "60"
+    },
+    "max_price": {
+      "N": "155.06"
+    },
+    "min_price": {
+      "N": "154.65"
+    },
+    "symbol": {
+      "S": "NOVEMBER"
+    },
+    "volume": {
+      "N": "34559"
+    },
+    "window_start": {
+      "N": "1767225660000"
+    }
+  },
+  {
+    "avg_price": {
+      "N": "155.1532"
+    },
+    "count": {
+      "N": "60"
+    },
+    "max_price": {
+      "N": "155.38"
+    },
+    "min_price": {
+      "N": "154.96"
+    },
+    "symbol": {
+      "S": "NOVEMBER"
+    },
+    "volume": {
+      "N": "34227"
+    },
+    "window_start": {
+      "N": "1767225720000"
+    }
+  },
+  {
+    "avg_price": {
+      "N": "155.2215"
+    },
+    "count": {
+      "N": "60"
+    },
+    "max_price": {
+      "N": "155.35"
+    },
+    "min_price": {
+      "N": "155.08"
+    },
+    "symbol": {
+      "S": "NOVEMBER"
+    },
+    "volume": {
+      "N": "28816"
+    },
+    "window_start": {
+      "N": "1767225780000"
+    }
+  },
+  {
+    "avg_price": {
+      "N": "155.1425"
+    },
+    "count": {
+      "N": "60"
+    },
+    "max_price": {
+      "N": "155.31"
+    },
+    "min_price": {
+      "N": "154.93"
+    },
+    "symbol": {
+      "S": "NOVEMBER"
+    },
+    "volume": {
+      "N": "31503"
+    },
+    "window_start": {
+      "N": "1767225840000"
+    }
+  }
+]

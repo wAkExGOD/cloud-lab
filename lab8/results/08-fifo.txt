@@ -1,0 +1,3 @@
+FIFO получено: ['order-a', 'order-b', 'order-c']
+очередь risk-alerts: 1 сообщ., тело: {"symbol": "ALFA", "event": "anomaly", "score": 3.4}
+очередь audit-log: 1 сообщ., тело: {"symbol": "ALFA", "event": "anomaly", "score": 3.4}

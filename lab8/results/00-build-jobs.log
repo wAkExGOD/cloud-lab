@@ -1,0 +1,83 @@
+ Image quantflow-lab8-messaging Building 
+ Image quantflow/reporter:1.0 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.57kB done
+#1 DONE 0.0s
+
+#2 [messaging internal] load build definition from Dockerfile
+#2 transferring dockerfile:
+#2 transferring dockerfile: 153B done
+#2 DONE 0.0s
+
+#3 [reporter internal] load build definition from Dockerfile
+#3 transferring dockerfile: 181B done
+#3 DONE 0.0s
+
+#4 [reporter internal] load metadata for docker.io/library/python:3.12-slim
+#4 DONE 0.7s
+
+#5 [reporter internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [messaging internal] load .dockerignore
+#6 transferring context: 2B done
+#6 DONE 0.0s
+
+#7 [reporter internal] load build context
+#7 transferring context: 2.44kB done
+#7 DONE 0.0s
+
+#8 [messaging internal] load build context
+#8 transferring context: 15.44kB done
+#8 DONE 0.0s
+
+#9 [reporter 2/4] RUN pip install --no-cache-dir boto3==1.40.76
+#9 CACHED
+
+#10 [reporter 3/4] WORKDIR /job
+#10 CACHED
+
+#11 [messaging 1/4] FROM docker.io/library/python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14
+#11 resolve docker.io/library/python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14 done
+#11 DONE 0.0s
+
+#12 [messaging 2/4] WORKDIR /app
+#12 CACHED
+
+#13 [messaging 3/4] RUN pip install --no-cache-dir boto3==1.40.76
+#13 CACHED
+
+#14 [messaging 4/4] COPY *.py ./
+#14 DONE 0.0s
+
+#15 [reporter 4/4] COPY tickgen.py reporter.py ./
+#15 DONE 0.0s
+
+#16 [messaging] exporting to image
+#16 exporting layers 0.0s done
+#16 exporting manifest sha256:21713c2bd66fa0351f27bfcc1e3814153acf0ef9804e8f77153358bcc6747a6f done
+#16 exporting config sha256:9b600f5fcb3cffb82fa34c5950dbaeaeb31297e29aa1cf6c3c73db06f13e2e5c done
+#16 exporting attestation manifest sha256:34f7c9081c15edc181f00092570d58e4dc0dc6167af0c17f1e567fa88bb82532 done
+#16 exporting manifest list sha256:0221f8f42893eaba834bf3b0f5e9ffa0cd8ea85886f6273e34ae4c724a25b697 done
+#16 naming to docker.io/library/quantflow-lab8-messaging:latest done
+#16 unpacking to docker.io/library/quantflow-lab8-messaging:latest done
+#16 DONE 0.0s
+
+#17 [reporter] exporting to image
+#17 exporting layers 0.0s done
+#17 exporting manifest sha256:8bf0f68c04ead0890e6678832887654e610969099a94581f19de6d3c84e31d6d done
+#17 exporting config sha256:9b41625de2e99370b0cbcda0c2f18465cc217bdebbb37b5e999f6a7f82e8897f done
+#17 exporting attestation manifest sha256:4123d7756e2b8b3d7229aafe80fb88be97425ef44bb74d0ed25d9bc3480d17a0 done
+#17 exporting manifest list sha256:8f5077fad5e2f746e3fc2c6b0d0578cec6b318c9170d5b9c2996f9330f896077 done
+#17 naming to docker.io/quantflow/reporter:1.0 done
+#17 unpacking to docker.io/quantflow/reporter:1.0 done
+#17 DONE 0.1s
+
+#18 [messaging] resolving provenance for metadata file
+#18 DONE 0.0s
+
+#19 [reporter] resolving provenance for metadata file
+#19 DONE 0.0s
+ Image quantflow/reporter:1.0 Built 
+ Image quantflow-lab8-messaging Built 

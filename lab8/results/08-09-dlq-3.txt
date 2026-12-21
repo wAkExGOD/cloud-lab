@@ -1,0 +1,10 @@
+maxReceiveCount=3
+опрос 1: сообщение получено, ReceiveCount=1
+немедленный повторный опрос: 0 сообщений
+опрос 2: сообщение получено, ReceiveCount=2
+опрос 3: сообщение получено, ReceiveCount=3
+опрос 4: исходная очередь пуста
+в очереди недоставленных: 1 broken-order
+очередь high-risk: 2 сообщ. [{'symbol': 'GOLF', 'severity': 'high'}, {'symbol': 'ALFA', 'severity': 'high'}]
+очередь all-events: 3 сообщ. [{'symbol': 'GOLF', 'severity': 'low'}, {'symbol': 'GOLF', 'severity': 'high'}, {'symbol': 'ALFA', 'severity': 'high'}]
+очередь selected-symbol: 2 сообщ. [{'symbol': 'GOLF', 'severity': 'low'}, {'symbol': 'GOLF', 'severity': 'high'}]

@@ -1,0 +1,4 @@
+{"UUID": "6c714872-cbca-4dbf-96fd-26cb8b035dcc", "State": "Disabled", "BatchSize": 100, "MaximumBatchingWindowInSeconds": 5, "ParallelizationFactor": 5, "EventSourceArn": "arn:aws:kinesis:us-east-1:123456789012:stream/ticks-lab10-07-1797864709"}
+{"UUID": "6c714872-cbca-4dbf-96fd-26cb8b035dcc", "State": "Disabled", "BatchSize": 100, "MaximumBatchingWindowInSeconds": 5, "ParallelizationFactor": 11, "EventSourceArn": "arn:aws:kinesis:us-east-1:123456789012:stream/ticks-lab10-07-1797864709"}
+коэффициент 11: запрос принят эмулятором
+{"UUID": "6c714872-cbca-4dbf-96fd-26cb8b035dcc", "State": "Disabled", "BatchSize": 100, "MaximumBatchingWindowInSeconds": 5, "ParallelizationFactor": 5, "EventSourceArn": "arn:aws:kinesis:us-east-1:123456789012:stream/ticks-lab10-07-1797864709"}

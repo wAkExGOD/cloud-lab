@@ -1,0 +1,49 @@
+ Image quantflow-lab8-messaging Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 590B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 153B done
+#2 DONE 0.0s
+
+#3 [auth] library/python:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/python:3.12-slim
+#4 DONE 0.9s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [1/4] FROM docker.io/library/python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14
+#6 resolve docker.io/library/python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14 done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 5.25kB done
+#7 DONE 0.0s
+
+#8 [2/4] WORKDIR /app
+#8 CACHED
+
+#9 [3/4] RUN pip install --no-cache-dir boto3==1.40.76
+#9 CACHED
+
+#10 [4/4] COPY *.py ./
+#10 DONE 0.0s
+
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:e27e2ed53e8428c21263ff30dd64dc715b98b8940a6447bcdfc7e66f8a2d6508 done
+#11 exporting config sha256:91e9dffd10120121cbf060d00c172366563e8c3b44bdfc999fce59f4e9468a0f done
+#11 exporting attestation manifest sha256:583f48973067bbbf54cfa2845b21fbebdb8ffdd6e5a7c260f77ecad7db4e249a done
+#11 exporting manifest list sha256:2299aba2a0505a1a33660fe8a009c118678f116a454283f738a9ada315ceaca7 done
+#11 naming to docker.io/library/quantflow-lab8-messaging:latest done
+#11 unpacking to docker.io/library/quantflow-lab8-messaging:latest done
+#11 DONE 0.0s
+
+#12 resolving provenance for metadata file
+#12 DONE 0.0s
+ Image quantflow-lab8-messaging Built 

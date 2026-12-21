@@ -1,0 +1,11 @@
+NAME                              IMAGE                          COMMAND                  SERVICE          CREATED         STATUS                   PORTS
+quantflow-lab8-gateway-1          nginx:1.29-alpine              "/docker-entrypoint.…"   gateway          3 minutes ago   Up 3 minutes             127.0.0.1:8007->80/tcp
+quantflow-lab8-indicators-api-1   quantflow/indicators-api:1.0   "indicators-api"         indicators-api   3 minutes ago   Up 2 minutes (healthy)   8080/tcp
+quantflow-lab8-indicators-api-2   quantflow/indicators-api:1.0   "indicators-api"         indicators-api   3 minutes ago   Up 3 minutes (healthy)   8080/tcp
+quantflow-lab8-indicators-api-3   quantflow/indicators-api:1.0   "indicators-api"         indicators-api   3 minutes ago   Up 3 minutes (healthy)   8080/tcp
+quantflow-lab8-moto-1             motoserver/moto:5.2.3          "/usr/local/bin/moto…"   moto             3 minutes ago   Up 3 minutes             127.0.0.1:5001->5000/tcp
+quantflow-lab8-quote-service-1    quantflow/quote-service:1.0    "quote-server"           quote-service    3 minutes ago   Up 3 minutes             127.0.0.1:50057->50051/tcp
+quantflow-lab8-risk-model-1       quantflow/risk-model:1.0       "uvicorn app:app --h…"   risk-model       3 minutes ago   Up 3 minutes (healthy)   8000/tcp
+quantflow-lab8-signal-api-1       quantflow/signal-api:lab10     "signal-api"             signal-api       3 minutes ago   Up 2 minutes (healthy)   8080/tcp
+quantflow-lab8-signal-api-2       quantflow/signal-api:lab10     "signal-api"             signal-api       3 minutes ago   Up 3 minutes (healthy)   8080/tcp
+quantflow-lab8-tick-feed-1        quantflow/tick-feed:1.0        "tick-server --port …"   tick-feed        3 minutes ago   Up 3 minutes             127.0.0.1:9007->9001/tcp

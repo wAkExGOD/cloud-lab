@@ -1,0 +1,1 @@
+обработано: 400 аномалий: 81 [{'symbol': 'GOLF', 'ts_ms': 1767225602000, 'jump_cents': 5}, {'symbol': 'LIMA', 'ts_ms': 1767225602000, 'jump_cents': 5}, {'symbol': 'MIKE', 'ts_ms': 1767225602000, 'jump_cents': -5}]

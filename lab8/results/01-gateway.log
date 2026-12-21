@@ -1,0 +1,5 @@
+gateway-1  | GET /v1/series/GOLF?count=1000&sma=12&ema=16&rsi=21 HTTP/1.1 status=200 upstream="172.19.0.9:8080" upstream_status="200" time=0.000
+gateway-1  | POST /risk/predict HTTP/1.1 status=200 upstream="172.19.0.6:8000" upstream_status="200" time=0.001
+gateway-1  | GET /health HTTP/1.1 status=200 upstream="172.19.0.4:8080" upstream_status="200" time=0.001
+gateway-1  | GET /v1/series/GOLF?sma=12&ema=16&rsi=21&count=1000 HTTP/1.1 status=200 upstream="172.19.0.8:8080" upstream_status="200" time=0.000
+gateway-1  | GET /risk/health HTTP/1.1 status=200 upstream="172.19.0.6:8000" upstream_status="200" time=0.000

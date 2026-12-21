@@ -1,0 +1,1 @@
+arn:aws:sns:us-east-1:123456789012:reports-ready:2f6be111-4ebf-4363-8a6d-c64e96357ff5

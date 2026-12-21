@@ -1,0 +1,2 @@
+{"event": "report.ready", "symbol": "GOLF", "bucket": "cloud-lab-var07", "key": "reports/GOLF/report.json"}
+{"event": "report.ready", "symbol": "GOLF", "bucket": "cloud-lab-var07", "key": "reports/GOLF/report.json"}
