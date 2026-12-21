@@ -1,0 +1,1 @@
+threads=4 paths=2000000 horizon=12 VaR99=90015.24 ES99=102623.47 parallel_ms=117.4 serial_ms=11.7 total_ms=129.0

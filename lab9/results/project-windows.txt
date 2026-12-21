@@ -1,0 +1,16 @@
+записей: 480, шардов: 5, расхождений с расчётом MD5: 0
+  GOLF      -> shardId-000000000000 (расчёт: shardId-000000000000)
+  HOTEL     -> shardId-000000000001 (расчёт: shardId-000000000001)
+  INDIA     -> shardId-000000000004 (расчёт: shardId-000000000004)
+  JULIETT   -> shardId-000000000002 (расчёт: shardId-000000000002)
+  KILO      -> shardId-000000000001 (расчёт: shardId-000000000001)
+  LIMA      -> shardId-000000000000 (расчёт: shardId-000000000000)
+  MIKE      -> shardId-000000000002 (расчёт: shardId-000000000002)
+  NOVEMBER  -> shardId-000000000002 (расчёт: shardId-000000000002)
+прочитано=480, окон=8, изменено=8, конфликтов=0
+пример: {'symbol': 'GOLF', 'window_start': Decimal('1767225600000'), 'count': Decimal('60'), 'avg_price': Decimal('102.5342'), 'min_price': Decimal('102.34'), 'max_price': Decimal('102.83'), 'volume': Decimal('33750'), 'version': Decimal('1')}
+прочитано=480, окон=8, изменено=0, конфликтов=0
+пример: {'symbol': 'GOLF', 'window_start': Decimal('1767225600000'), 'count': Decimal('60'), 'avg_price': Decimal('102.5342'), 'min_price': Decimal('102.34'), 'max_price': Decimal('102.83'), 'volume': Decimal('33750'), 'version': Decimal('1')}
+добавили 7 котировок, попыток=1
+добавили 11 котировок, попыток=2
+было=60, добавили 7 и 11, итог=78, версия=2

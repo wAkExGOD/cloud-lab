@@ -1,0 +1,30 @@
+name: quantflow-lab9
+
+services:
+  moto:
+    image: motoserver/moto:5.2.3
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/moto-api/', timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  risk-job:
+    image: quantflow/mc-var:lab11
+    build: { context: ., dockerfile: docker/Dockerfile.mcvar }
+    profiles: [jobs]
+    command: ["--paths", "${PATHS:?}", "--threads", "${THREADS:?}",
+              "--horizon", "${HORIZON:?}", "--sigma", "${SIGMA:?}", "--seed", "${SEED:?}"]
+
+  distributed:
+    build: { context: python/distributed }
+    profiles: [jobs]
+    environment:
+      AWS_ENDPOINT_URL: http://moto:5000
+      AWS_ACCESS_KEY_ID: test
+      AWS_SECRET_ACCESS_KEY: test
+      AWS_DEFAULT_REGION: us-east-1
+    volumes:
+      - ../../../lab8/files/messaging:/previous:ro
+    depends_on:
+      moto: { condition: service_healthy }

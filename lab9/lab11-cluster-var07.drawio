@@ -1,0 +1,102 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="Распределённый расчёт риска QuantFlow">
+    <mxGraphModel grid="1" page="1" pageWidth="1260" pageHeight="755">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Распределённый расчёт риска QuantFlow" style="text;html=0;align=left;verticalAlign=top;fontSize=30;fontColor=#182c46;" vertex="1" parent="1">
+          <mxGeometry x="34" y="20" width="1180" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="caption" value="Вариант 7 · GOLF · 2 000 000 сценариев · горизонт 12 дней" style="text;html=0;align=left;verticalAlign=top;fontSize=19;fontColor=#182c46;" vertex="1" parent="1">
+          <mxGeometry x="36" y="65" width="1180" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="Amazon S3&#10;Входные параметры и данные&#10;Артефакты расчёта по ID запуска" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff1d8;strokeColor=#a57a39;fontColor=#182c46;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="35" y="155" width="298" height="121" as="geometry" />
+        </mxCell>
+        <mxCell id="head" value="Главный узел · координатор&#10;Делит диапазон индексов на задания&#10;Собирает потери, считает VaR и ES&#10;Квантиль и среднее хвоста · последовательно" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e5f0ff;strokeColor=#5074a5;fontColor=#182c46;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="380" y="143" width="493" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="ddb" value="DynamoDB&#10;run_id · VaR · ES · version&#10;Условная запись по версии" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff1d8;strokeColor=#a57a39;fontColor=#182c46;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="923" y="153" width="301" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="dispatch" value="Задание → диапазон [a,b), seed, σ, горизонт&#10;Результат ← потери по индексам сценариев" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#edf1f7;strokeColor=#768399;fontColor=#182c46;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="370" y="346" width="510" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="w1" value="Worker 1&#10;Моделирует диапазон A" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e2f5ee;strokeColor=#458674;fontColor=#182c46;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="42" y="484" width="276" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="w2" value="Worker 2&#10;Моделирует диапазон B" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e2f5ee;strokeColor=#458674;fontColor=#182c46;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="354" y="484" width="276" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="w3" value="Worker 3 · Spot&#10;Моделирует диапазон C&#10;При прерывании диапазон повторяется" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e2f5ee;strokeColor=#458674;fontColor=#182c46;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="673" y="478" width="338" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="metrics" value="CloudWatch&#10;Длительность, ошибки, повторы" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#edf1f7;strokeColor=#768399;fontColor=#182c46;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="893" y="626" width="334" height="81" as="geometry" />
+        </mxCell>
+        <mxCell id="retry" value="Дедупликация по run_id и range_id&#10;Повтор того же диапазона даёт те же потери" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#edf1f7;strokeColor=#768399;fontColor=#182c46;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="42" y="622" width="613" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="edge0" parent="1" edge="1" source="s3" target="head" style="edgeStyle=segmentEdgeStyle;endArrow=block;strokeColor=#486180;strokeWidth=2;exitX=1;exitY=0.35;entryX=0;entryY=0.36;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge1" parent="1" edge="1" source="head" target="s3" style="edgeStyle=segmentEdgeStyle;endArrow=block;strokeColor=#486180;strokeWidth=2;exitX=0;exitY=0.72;entryX=1;entryY=0.79;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge2" parent="1" edge="1" source="head" target="ddb" style="edgeStyle=segmentEdgeStyle;endArrow=block;strokeColor=#486180;strokeWidth=2;exitX=1;exitY=0.47;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge3" parent="1" edge="1" source="head" target="dispatch" style="edgeStyle=segmentEdgeStyle;endArrow=block;strokeColor=#486180;strokeWidth=2;exitX=0.38;exitY=1;entryX=0.39;entryY=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge4" parent="1" edge="1" source="dispatch" target="head" style="edgeStyle=segmentEdgeStyle;endArrow=block;strokeColor=#486180;strokeWidth=2;exitX=0.63;exitY=0;entryX=0.63;entryY=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge5" parent="1" edge="1" source="dispatch" target="w1" style="edgeStyle=segmentEdgeStyle;endArrow=block;strokeColor=#486180;strokeWidth=2;exitX=0.16;exitY=1;entryX=0.6;entryY=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="451.6" y="445" />
+              <mxPoint x="207.6" y="445" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge6" parent="1" edge="1" source="dispatch" target="w2" style="edgeStyle=segmentEdgeStyle;endArrow=block;strokeColor=#486180;strokeWidth=2;exitX=0.3;exitY=1;entryX=0.61;entryY=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="523" y="463" />
+              <mxPoint x="522.36" y="463" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge7" parent="1" edge="1" source="dispatch" target="w3" style="edgeStyle=segmentEdgeStyle;endArrow=block;strokeColor=#486180;strokeWidth=2;exitX=0.86;exitY=1;entryX=0.46;entryY=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="808.6" y="453" />
+              <mxPoint x="828.48" y="453" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge8" parent="1" edge="1" source="head" target="metrics" style="edgeStyle=segmentEdgeStyle;endArrow=block;strokeColor=#486180;strokeWidth=2;exitX=1;exitY=0.82;entryX=0.61;entryY=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="904" y="266" />
+              <mxPoint x="904" y="324" />
+              <mxPoint x="1096.74" y="324" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
