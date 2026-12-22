@@ -40,6 +40,7 @@ jobs:
           repository="ghcr.io/${GITHUB_REPOSITORY,,}"
           for image in project project-db; do
             release="$repository-$image:$GITHUB_SHA"
+            echo "Publishing $release (linux/amd64)"
             docker tag "quantflow/$image:1.0" "$release"
-            docker push "$release"
+            docker push --platform linux/amd64 "$release"
           done
