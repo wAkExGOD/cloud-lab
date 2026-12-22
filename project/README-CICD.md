@@ -65,7 +65,11 @@ ghcr.io/owner/repository-project:SHA
 ghcr.io/owner/repository-project-db:SHA
 ~~~
 
-Если **delivery** пропущен, проверь тип события и ветку. Он запускается только по **push** в ветку, которая назначена основной в GitHub. Если **docker push** получил **denied**, проверь разрешение **packages: write** в workflow и доступ этого репозитория к уже существующему пакету в его настройках. [Настройка доступа к пакетам](https://docs.github.com/en/packages/learn-github-packages/configuring-a-packages-access-control-and-visibility)
+Если **delivery** пропущен, проверь тип события и ветку. Он запускается только по **push** в ветку, которая назначена основной в GitHub.
+
+Если в логе есть **Pushed** для слоёв, проверь, появилась ли строка **digest: sha256:…** для каждого из двух тегов. Образ приложения и образ базы публикуются по очереди. Наличие дайджеста приложения подтверждает первую публикацию, даже если следующий push завершился ошибкой. Workflow отправляет только манифест проверенной платформы **linux/amd64**. После изменения workflow нужен новый коммит в основной ветке, повтор старого запуска использует старый коммит. [Публикация одного манифеста в Docker](https://docs.docker.com/reference/cli/docker/image/push/) · [Повтор запуска в GitHub Actions](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-workflow-runs/re-running-workflows-and-jobs)
+
+Если GHCR снова отвечает **denied**, открой настройки именно того пакета, чей push упал. Для уже существующего пакета в **Package settings → Manage Actions access** у репозитория должен быть доступ **Write**. После исправления доступа можно повторить упавший job. [Доступ GitHub Actions к пакетам](https://docs.github.com/en/packages/learn-github-packages/configuring-a-packages-access-control-and-visibility)
 
 ## 4. Показать запуск опубликованных образов
 
