@@ -1,0 +1,5 @@
+.git
+.env
+.tls*
+**/__pycache__/
+**/build/

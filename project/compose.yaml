@@ -1,0 +1,65 @@
+name: quantflow-project
+
+services:
+  db:
+    image: "${DB_IMAGE:-quantflow/project-db:1.0}"
+    build: ./db
+    environment:
+      POSTGRES_DB: quantflow
+      POSTGRES_USER: quantflow
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-quantflow-local}"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "quantflow", "-d", "quantflow"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  tls-init:
+    image: alpine:3.22
+    user: "0:0"
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        install -m 0444 /source/server.crt /tls/server.crt
+        install -m 0400 -o 10001 -g 10001 /source/server.key /tls/server.key
+    volumes:
+      - type: bind
+        source: "${TLS_DIR:-./.tls}/server.crt"
+        target: /source/server.crt
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: "${TLS_DIR:-./.tls}/server.key"
+        target: /source/server.key
+        read_only: true
+        bind: {create_host_path: false}
+      - tls-runtime:/tls
+
+  app:
+    image: "${APP_IMAGE:-quantflow/project:1.0}"
+    build: .
+    environment:
+      PGHOST: db
+      PGPORT: "5432"
+      PGDATABASE: quantflow
+      PGUSER: quantflow
+      PGPASSWORD: "${POSTGRES_PASSWORD:-quantflow-local}"
+    volumes:
+      - tls-runtime:/run/quantflow-tls:ro
+    ports:
+      - "127.0.0.1:${HTTPS_PORT:-8443}:8443"
+    depends_on:
+      db: {condition: service_healthy}
+      tls-init: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "python", "/app/healthcheck.py"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  pgdata:
+  tls-runtime:
